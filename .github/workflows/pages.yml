@@ -40,7 +40,7 @@ jobs:
         run: |
           if [ -n "$YOUTUBE_API_KEY" ]; then
             python3 -m webtoon_newsletter collect --platform youtube \
-              --query "웹툰 추천" --max 10 --corroborate data/social-rss.json --out data/social-youtube.json
+              --query "웹툰 추천" --max 15 --corroborate data/social-rss.json --out data/social-youtube.json
           else
             echo "YOUTUBE_API_KEY secret not set; skipping collection."
           fi
