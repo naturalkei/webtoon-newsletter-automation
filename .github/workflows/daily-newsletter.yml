@@ -38,12 +38,26 @@ jobs:
             --date "$(date +%F)" \
             --out-dir output
 
+      - name: Collect YouTube Shorts mentions (if secret is set)
+        env:
+          PYTHONPATH: src
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        continue-on-error: true
+        run: |
+          if [ -n "$YOUTUBE_API_KEY" ]; then
+            python3 -m webtoon_newsletter collect --platform youtube \
+              --query "웹툰 추천" --max 10 --out output/social-youtube.json
+          else
+            echo "YOUTUBE_API_KEY secret not set; skipping collection."
+          fi
       - name: Upload draft for human review
         uses: actions/upload-artifact@v4
         with:
           name: webtoon-newsletter-draft
-          path: output/newsletter-*.md
-          if-no-files-found: error
+          path: |
+            output/newsletter-*.md
+            output/social-youtube.json
+          if-no-files-found: warn
 
       # Intentionally no email-sending step. Add a provider only with
       # authorized data, secrets in GitHub Actions, and an approval gate.

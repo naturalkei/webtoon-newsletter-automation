@@ -8,6 +8,7 @@ Sample data is fictional and labeled as such on every page.
 from __future__ import annotations
 
 import html
+import json
 import shutil
 import sys
 from collections import defaultdict
@@ -212,6 +213,8 @@ EXT = {
         "program_title": "Program design",
         "program_intro": "How the automation is designed: pipeline, scoring, review analysis, editorial storytelling, and automatic deployment.",
         "recent": "Recent issues", "see_all": "See all in the archive →",
+        "buzz": "Community buzz · YouTube Shorts",
+        "buzz_note": "Live mentions collected via the official YouTube Data API.",
         "how_read": "How to read this briefing",
         "how_read_body": "Each title answers five questions: the hook, why it is rising, what readers are saying, who should read it, and what to watch out for. Scores blend trend momentum (70%) with reader sentiment and review volume.",
     },
@@ -225,6 +228,8 @@ EXT = {
         "program_title": "프로그램 설계",
         "program_intro": "자동화 설계: 파이프라인, 채점, 리뷰 분석, 편집 스토리텔링, 자동 배포까지.",
         "recent": "최근 이슈", "see_all": "아카이브에서 전체 보기 →",
+        "buzz": "커뮤니티 버즈 · 유튜브 쇼츠",
+        "buzz_note": "공식 YouTube Data API로 수집한 실시간 멘션입니다.",
         "how_read": "이 브리핑 읽는 법",
         "how_read_body": "작품마다 다섯 가지에 답합니다: 훅, 왜 뜨는지, 독자 반응, 추천 대상, 주의점. 점수는 트렌드 모멘텀(70%)에 독자 감성과 리뷰량을 더해 계산합니다.",
     },
@@ -477,6 +482,21 @@ def main() -> None:
                  lang=lang, prefix=prefix + "../"),
             encoding="utf-8")
 
+        # Community buzz (live YouTube mentions when collected)
+        buzz_html = ""
+        social_path = ROOT / "data" / "social-youtube.json"
+        if social_path.exists():
+            try:
+                mentions = json.loads(social_path.read_text(encoding="utf-8")).get("mentions", [])[:5]
+            except (ValueError, OSError):
+                mentions = []
+            if mentions:
+                rows = "".join(
+                    f'<li><a href="{esc(m.get("url", ""))}">{esc(m.get("title", ""))}</a>'
+                    f'<span>{esc(m.get("author", ""))}</span></li>' for m in mentions)
+                buzz_html = (f'<h2>{e["buzz"]}</h2><p class="note">{e["buzz_note"]}</p>'
+                             f'<ul class="list">{rows}</ul>')
+
         # Main page: focused on today's post
         today_d, today_items = issues[0]
         top = today_items[0]
@@ -501,6 +521,7 @@ def main() -> None:
   {cards_for(today_items)}
   <article class="card"><h2>{e["how_read"]}</h2><p>{e["how_read_body"]}</p>
   <p><a href="program/index.html">{e["nav_program"]} →</a></p></article>
+  {buzz_html}
   <h2>{e["recent"]}</h2>
   <ul class="list">{recent}</ul>
   <p><a href="archive/index.html">{e["see_all"]}</a></p>
