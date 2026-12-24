@@ -54,7 +54,12 @@ footer{text-align:center;color:var(--muted);padding:32px 20px;border-top:1px sol
 .hero{text-align:center;padding:56px 20px 8px}.hero .date{color:var(--accent);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:.15em 0}.hero p{color:var(--muted);max-width:680px;margin:0 auto}
 .featured{border-color:var(--accent)}.list{list-style:none;padding:0}.list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.list a{text-decoration:none;font-weight:700}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.list a{text-decoration:none;font-weight:700}
+.buzzgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.buzzcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.buzzcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0e1430}
+.buzzcard .body{padding:12px 14px}.buzzcard a{text-decoration:none;font-weight:700;color:var(--ink)}
+.buzzcard figcaption{color:var(--muted);font-size:.82rem;margin-top:8px}figure{margin:0}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
 code{background:#0e1430;border:1px solid var(--line);border-radius:6px;padding:1px 6px}pre{background:#0e1430;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto}
 .lang{text-align:center;padding:18px 0 0}.lang a{margin:0 8px;text-decoration:none;font-weight:700}.lang a[aria-current]{color:var(--accent);text-decoration:underline}
 img.workflow{width:100%;border-radius:18px;border:1px solid var(--line);margin:20px 0}
@@ -216,7 +221,7 @@ EXT = {
         "buzz": "Community buzz · YouTube Shorts",
         "buzz_note": "Live mentions via the official YouTube Data API, filtered for spam, AI-automation and clickbait; ✓ = trust score.",
         "rss_buzz": "Community buzz · RSS headlines",
-        "rss_note": "Keyless RSS collection (Bing News webtoon search + configured feeds).",
+        "rss_note": "Keyless RSS collection (Bing News webtoon search + configured feeds).", "source": "Source",
         "how_read": "How to read this briefing",
         "how_read_body": "Each title answers five questions: the hook, why it is rising, what readers are saying, who should read it, and what to watch out for. Scores blend trend momentum (70%) with reader sentiment and review volume.",
     },
@@ -233,7 +238,7 @@ EXT = {
         "buzz": "커뮤니티 버즈 · 유튜브 쇼츠",
         "buzz_note": "공식 YouTube Data API 실시간 멘션을 스팸·AI 자동화·낚시성 기준으로 걸렀습니다. ✓ = 신뢰 점수.",
         "rss_buzz": "커뮤니티 버즈 · RSS 헤드라인",
-        "rss_note": "키 없이 수집하는 RSS입니다 (Bing 뉴스 웹툰 검색 + 설정한 피드).",
+        "rss_note": "키 없이 수집하는 RSS입니다 (Bing 뉴스 웹툰 검색 + 설정한 피드).", "source": "출처",
         "how_read": "이 브리핑 읽는 법",
         "how_read_body": "작품마다 다섯 가지에 답합니다: 훅, 왜 뜨는지, 독자 반응, 추천 대상, 주의점. 점수는 트렌드 모멘텀(70%)에 독자 감성과 리뷰량을 더해 계산합니다.",
     },
@@ -357,6 +362,24 @@ def main() -> None:
         src = ROOT / "assets" / asset
         if src.exists():
             shutil.copy(src, site / asset)
+
+    def buzz_cards(mentions, lang):
+        e = EXT[lang]
+        cards = []
+        for m in mentions:
+            img = ""
+            if m.get("image_url"):
+                img = (f'<a href="{esc(m.get("url", ""))}"><img loading="lazy" '
+                       f'src="{esc(m["image_url"])}" alt="{esc(m.get("title", ""))}"></a>')
+            trust = m.get("verification", {}).get("trust_score")
+            trust_txt = f" · ✓ {trust}" if trust is not None else ""
+            credit = m.get("image_credit") or m.get("author", "")
+            cards.append(
+                f'<figure class="buzzcard">{img}<div class="body">'
+                f'<a href="{esc(m.get("url", ""))}">{esc(m.get("title", ""))}</a>'
+                f'<figcaption>{e["source"]}: {esc(credit)}{trust_txt}</figcaption>'
+                f'</div></figure>')
+        return f'<div class="buzzgrid">{"".join(cards)}</div>'
 
     # --- Archive: today + previous 13 days (deterministic sample variation) ---
     def ranked_for(days_ago: int):
@@ -496,11 +519,8 @@ def main() -> None:
             except (ValueError, OSError):
                 mentions = []
             if mentions:
-                rows = "".join(
-                    f'<li><a href="{esc(m.get("url", ""))}">{esc(m.get("title", ""))}</a>'
-                    f'<span>{esc(m.get("author", ""))} · ✓ {m.get("verification", {}).get("trust_score", "")}</span></li>' for m in mentions)
                 buzz_html = (f'<h2>{e["buzz"]}</h2><p class="note">{e["buzz_note"]}</p>'
-                             f'<ul class="list">{rows}</ul>')
+                             + buzz_cards(mentions, lang))
 
         rss_path = ROOT / "data" / "social-rss.json"
         if rss_path.exists():
@@ -509,11 +529,8 @@ def main() -> None:
             except (ValueError, OSError):
                 rss_mentions = []
             if rss_mentions:
-                rows = "".join(
-                    f'<li><a href="{esc(m.get("url", ""))}">{esc(m.get("title", ""))}</a>'
-                    f'<span>{esc(m.get("author", ""))}</span></li>' for m in rss_mentions)
                 buzz_html += (f'<h2>{e["rss_buzz"]}</h2><p class="note">{e["rss_note"]}</p>'
-                              f'<ul class="list">{rows}</ul>')
+                              + buzz_cards(rss_mentions, lang))
 
         # Main page: focused on today's post
         today_d, today_items = issues[0]

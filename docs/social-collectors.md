@@ -90,3 +90,15 @@ fact-check step that corroborates title claims against RSS headlines and
 independent channels. Verdicts: verified / likely_ok / unverified / flagged.
 Only verified and likely_ok appear on the site, with a trust score; the full
 JSON keeps reasons and flags for human audit.
+
+## Images with attribution (2026-12-24)
+
+Mentions carry `image_url` + `image_credit`:
+- YouTube: official API thumbnail, credit "{channel} · YouTube"
+- RSS: media:content / media:thumbnail / enclosure / first in-article image,
+  credit from the feed's source element (e.g. "전자신문 on MSN")
+- Instagram: media_url, credit "Instagram"
+
+Policy: hotlink the publisher's own image URL only — never download, rehost,
+or crop. Every image renders with a visible "Source: {credit}" caption and
+links back to the original post, so traffic and attribution go to the creator.

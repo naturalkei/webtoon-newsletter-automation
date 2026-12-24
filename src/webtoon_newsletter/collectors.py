@@ -40,6 +40,10 @@ class SocialMention:
     published_at: str = ""
     metrics: dict = field(default_factory=dict)
     query: str = ""
+    # Image policy: hotlink the publisher's own thumbnail (never download or
+    # rehost), always render with image_credit + a link back to url.
+    image_url: str = ""
+    image_credit: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -101,6 +105,10 @@ def youtube_search(query: str, max_results: int = 25, shorts_only: bool = True,
                 else f"https://www.youtube.com/watch?v={video_id}",
             author=snippet.get("channelTitle", ""),
             published_at=snippet.get("publishedAt", ""), query=query,
+            image_url=((snippet.get("thumbnails") or {}).get("high")
+                       or (snippet.get("thumbnails") or {}).get("medium")
+                       or (snippet.get("thumbnails") or {}).get("default") or {}).get("url", ""),
+            image_credit=f"{snippet.get('channelTitle', '')} · YouTube",
         ))
     _enrich_youtube(mentions, channel_ids, key, opener)
     return mentions
@@ -196,6 +204,7 @@ def instagram_hashtag(hashtag: str, max_results: int = 25, recent: bool = True,
             platform="instagram", id=item.get("id", ""), title="",
             text=item.get("caption", ""), url=item.get("permalink", ""),
             published_at=item.get("timestamp", ""),
+            image_url=item.get("media_url", ""), image_credit="Instagram",
             metrics={"like_count": item.get("like_count"),
                      "comments_count": item.get("comments_count"),
                      "media_type": item.get("media_type")},
@@ -250,10 +259,29 @@ def rss_collect(feed_url: str, max_results: int = 50, opener=None) -> list[Socia
     Works for Naver Blog RSS (https://rss.blog.naver.com/{blog_id}.xml) and
     any community that publishes a feed — the sanctioned, keyless route.
     """
-    root = ET.fromstring(_get_text(feed_url, opener=opener))
+    raw = _get_text(feed_url, opener=opener)
+    raw = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", raw)  # tolerate broken feeds
+    root = ET.fromstring(raw)
     ns = {"atom": "http://www.w3.org/2005/Atom"}
     mentions: list[SocialMention] = []
+    media_ns = {"media": "http://search.yahoo.com/mrss/"}
     for item in root.iter("item"):  # RSS 2.0
+        image_url = ""
+        for tag in ("media:content", "media:thumbnail"):
+            el = item.find(tag, media_ns)
+            if el is not None and el.get("url"):
+                image_url = el.get("url"); break
+        if not image_url:
+            enclosure = item.find("enclosure")
+            if enclosure is not None and (enclosure.get("type") or "").startswith("image"):
+                image_url = enclosure.get("url", "")
+        if not image_url:
+            match = re.search(r'<img[^>]+src=["\']([^"\']+)', item.findtext("description") or "")
+            image_url = html.unescape(match.group(1)) if match else ""
+        credit = urllib.parse.urlparse(feed_url).netloc
+        for child in item:
+            if child.tag.rsplit("}", 1)[-1].lower() == "source" and child.text:
+                credit = child.text.strip(); break
         mentions.append(SocialMention(
             platform="rss",
             id=(item.findtext("guid") or item.findtext("link") or ""),
@@ -261,6 +289,7 @@ def rss_collect(feed_url: str, max_results: int = 50, opener=None) -> list[Socia
             text=_strip_html(item.findtext("description") or ""),
             url=item.findtext("link") or "",
             published_at=item.findtext("pubDate") or "", query=feed_url,
+            image_url=image_url, image_credit=credit,
         ))
     for entry in root.findall("atom:entry", ns):  # Atom
         link = entry.find("atom:link", ns)
