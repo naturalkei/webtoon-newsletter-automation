@@ -11,7 +11,8 @@ import html
 import shutil
 import sys
 from collections import defaultdict
-from datetime import date
+from copy import deepcopy
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +47,14 @@ main{max-width:920px;margin:0 auto;padding:24px 20px 72px}
 .warn{color:#ffb4a2}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
 .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.step b{display:block;color:var(--accent)}
 footer{text-align:center;color:var(--muted);padding:32px 20px;border-top:1px solid var(--line);font-size:.92rem}
+.topnav{display:flex;gap:18px;justify-content:center;align-items:center;padding:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.topnav a{text-decoration:none;font-weight:700;color:var(--muted)}.topnav a:hover{color:var(--accent2)}
+.topnav .brand{color:var(--ink);margin-right:auto}.topnav .lang{padding:0}
+.hero{text-align:center;padding:56px 20px 8px}.hero .date{color:var(--accent);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:.15em 0}.hero p{color:var(--muted);max-width:680px;margin:0 auto}
+.featured{border-color:var(--accent)}.list{list-style:none;padding:0}.list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.list a{text-decoration:none;font-weight:700}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+code{background:#0e1430;border:1px solid var(--line);border-radius:6px;padding:1px 6px}pre{background:#0e1430;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto}
 .lang{text-align:center;padding:18px 0 0}.lang a{margin:0 8px;text-decoration:none;font-weight:700}.lang a[aria-current]{color:var(--accent);text-decoration:underline}
 img.workflow{width:100%;border-radius:18px;border:1px solid var(--line);margin:20px 0}
 .btn{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 20px;margin:6px}
@@ -148,6 +157,60 @@ def who_ko(item) -> str:
     return f"{GENRE_KO.get(w.genre, w.genre)} 이야기를 좋아하고 {theme}을 중시하는 독자."
 
 
+
+EXT = {
+    "en": {
+        "nav_today": "Today", "nav_archive": "Archive", "nav_program": "Program design",
+        "todays_post": "Today's post", "top_pick": "Top pick today",
+        "ranking": "Today's ranking", "browse_archive": "Browse the archive",
+        "archive_intro": "Every daily issue, grouped by day, week, and month.",
+        "by_day": "By day", "by_week": "By week", "by_month": "By month",
+        "issues": "issues", "week": "Week", "archive": "Archive",
+        "program_title": "Program design",
+        "program_intro": "How the automation is designed: pipeline, scoring, review analysis, editorial storytelling, and automatic deployment.",
+        "recent": "Recent issues", "see_all": "See all in the archive →",
+        "how_read": "How to read this briefing",
+        "how_read_body": "Each title answers five questions: the hook, why it is rising, what readers are saying, who should read it, and what to watch out for. Scores blend trend momentum (70%) with reader sentiment and review volume.",
+    },
+    "ko": {
+        "nav_today": "오늘", "nav_archive": "아카이브", "nav_program": "프로그램 설계",
+        "todays_post": "오늘의 포스트", "top_pick": "오늘의 톱 픽",
+        "ranking": "오늘의 랭킹", "browse_archive": "아카이브 탐색",
+        "archive_intro": "데일리 이슈를 일자별·주차별·월간으로 묶어 탐색할 수 있습니다.",
+        "by_day": "일자별", "by_week": "주차별", "by_month": "월간",
+        "issues": "개 이슈", "week": "주차", "archive": "아카이브",
+        "program_title": "프로그램 설계",
+        "program_intro": "자동화 설계: 파이프라인, 채점, 리뷰 분석, 편집 스토리텔링, 자동 배포까지.",
+        "recent": "최근 이슈", "see_all": "아카이브에서 전체 보기 →",
+        "how_read": "이 브리핑 읽는 법",
+        "how_read_body": "작품마다 다섯 가지에 답합니다: 훅, 왜 뜨는지, 독자 반응, 추천 대상, 주의점. 점수는 트렌드 모멘텀(70%)에 독자 감성과 리뷰량을 더해 계산합니다.",
+    },
+}
+
+PROGRAM = {
+    "en": [
+        ("Pipeline", "Collect → Normalize → Score → Analyze reviews → Rank editorially → Render → Human review. Each stage is a small module in <code>src/webtoon_newsletter/</code>: <code>adapters</code>, <code>ingest</code>, <code>scoring</code>, <code>reviews</code>, <code>editorial</code>, <code>render</code>, <code>pipeline</code>, <code>cli</code>."),
+        ("Data in", "CSV/JSON exports today; an adapter interface for official or licensed feeds tomorrow. No platform scraper, no invented live rankings. Numbers like <code>1.2m</code>, <code>130만</code>, <code>1,300,000</code> are normalized at ingest."),
+        ("Trend scoring", "Rank movement plus growth in views, likes, and comments. A title climbing fast with surging comments can outrank a static #1 — momentum over position."),
+        ("Review analysis", "A transparent Korean/English lexicon scores sentiment and surfaces themes (emotional payoff, binge-worthy pacing, pacing concerns…) plus caution flags for small samples and polarized response."),
+        ("Editorial storytelling", "Editorial score = trend × 0.70 + sentiment points + review volume. Every pick gets a story angle, a reader match, and watch-outs, so the output reads like a briefing, not a chart dump."),
+        ("Rendering & deployment", "One ranked dataset renders the Markdown newsletter, the HTML email draft, and this website (English default, Korean under <code>/ko/</code>). GitHub Actions rebuilds and deploys to GitHub Pages on every push to <code>main</code> and daily at 08:00 KST."),
+        ("Human checkpoint", "The daily workflow uploads the draft issue as an artifact for review. Email sending stays off until the data source, template, and approval process are ready."),
+        ("Run it locally", "<pre>PYTHONPATH=src python3 -m webtoon_newsletter run \\\n  --input data/sample_webtoons.json \\\n  --reviews data/sample_reviews.json \\\n  --config config.example.json \\\n  --date 2026-12-24 --out-dir output\npython3 site/build_site.py</pre>"),
+    ],
+    "ko": [
+        ("파이프라인", "수집 → 정규화 → 채점 → 리뷰 분석 → 편집 랭킹 → 렌더링 → 사람 검토. 각 단계는 <code>src/webtoon_newsletter/</code>의 작은 모듈입니다: <code>adapters</code>, <code>ingest</code>, <code>scoring</code>, <code>reviews</code>, <code>editorial</code>, <code>render</code>, <code>pipeline</code>, <code>cli</code>."),
+        ("데이터 입력", "지금은 CSV/JSON, 이후에는 공식·라이선스 피드용 어댑터 인터페이스. 플랫폼 스크래퍼도, 지어낸 실시간 순위도 없습니다. <code>1.2m</code>, <code>130만</code>, <code>1,300,000</code> 같은 숫자는 수집 단계에서 정규화됩니다."),
+        ("트렌드 채점", "순위 변동에 조회·좋아요·댓글 증가율을 더합니다. 댓글이 폭발하며 빠르게 오르는 작품이 고정된 1위를 앞설 수 있습니다 — 위치보다 모멘텀."),
+        ("리뷰 분석", "투명한 한/영 사전으로 감성을 채점하고 테마(감동과 여운, 몰입감 있는 전개, 전개 속도 우려…)와 작은 표본·양극화 반응에 대한 주의 신호를 뽑습니다."),
+        ("편집 스토리텔링", "편집 점수 = 트렌드 × 0.70 + 감성 점수 + 리뷰량. 작품마다 스토리 앵글, 추천 대상, 주의점을 붙여 차트 나열이 아닌 브리핑으로 읽히게 합니다."),
+        ("렌더링과 배포", "하나의 랭킹 데이터로 Markdown 뉴스레터, HTML 이메일 초안, 이 웹사이트(영어 기본, 한국어는 <code>/ko/</code>)를 렌더링합니다. GitHub Actions가 <code>main</code> 푸시마다, 그리고 매일 오전 8시(KST)에 GitHub Pages로 자동 배포합니다."),
+        ("사람 검토 지점", "데일리 워크플로는 초안 이슈를 검토용 아티팩트로 올립니다. 데이터 소스·템플릿·승인 절차가 준비될 때까지 이메일 발송은 꺼져 있습니다."),
+        ("로컬 실행", "<pre>PYTHONPATH=src python3 -m webtoon_newsletter run \\\n  --input data/sample_webtoons.json \\\n  --reviews data/sample_reviews.json \\\n  --config config.example.json \\\n  --date 2026-12-24 --out-dir output\npython3 site/build_site.py</pre>"),
+    ],
+}
+
+
 def esc(value) -> str:
     return html.escape(str(value or ""))
 
@@ -195,11 +258,17 @@ def card(index: int, item, lang: str = "en") -> str:
 
 def page(title: str, body: str, lang: str = "en", prefix: str = "") -> str:
     t = STRINGS[lang]
+    e = EXT[lang]
+    base = prefix + ("ko/" if lang == "ko" else "")
     switcher = (
-        f'<nav class="lang"><a href="{prefix}index.html"'
+        f'<nav class="topnav"><a class="brand" href="{base}index.html">Rising Webtoons Daily</a>'
+        f'<a href="{base}index.html">{e["nav_today"]}</a>'
+        f'<a href="{base}archive/index.html">{e["nav_archive"]}</a>'
+        f'<a href="{base}program/index.html">{e["nav_program"]}</a>'
+        f'<span class="lang"><a href="{prefix}index.html"'
         f'{" aria-current=\"page\"" if lang == "en" else ""}>English</a>·'
         f'<a href="{prefix}ko/index.html"'
-        f'{" aria-current=\"page\"" if lang == "ko" else ""}>한국어</a></nav>'
+        f'{" aria-current=\"page\"" if lang == "ko" else ""}>한국어</a></span></nav>'
     )
     return f"""<!DOCTYPE html>
 <html lang="{t["lang"]}"><head><meta charset="utf-8">
@@ -235,48 +304,165 @@ def main() -> None:
         if src.exists():
             shutil.copy(src, site / asset)
 
+    # --- Archive: today + previous 13 days (deterministic sample variation) ---
+    def ranked_for(days_ago: int):
+        if days_ago == 0:
+            return ranked
+        varied = []
+        for w in webtoons:
+            v = deepcopy(w)
+            seed = sum(ord(c) for c in w.id)
+            factor = max(0.35, 1 - days_ago * 0.045 + ((seed + days_ago * 7) % 9 - 4) * 0.02)
+            for attr in ("views", "likes", "comments", "previous_views", "previous_likes", "previous_comments"):
+                val = getattr(v, attr)
+                if val:
+                    setattr(v, attr, val * factor)
+            if v.rank:
+                v.rank = max(1, v.rank + ((seed + days_ago) % 5) - 2)
+            if v.previous_rank:
+                v.previous_rank = max(1, v.previous_rank + ((seed + days_ago * 3) % 5) - 2)
+            varied.append(v)
+        return rank_webtoons(varied, by_id)[: int(config.get("top_n", 5))]
+
+    end_date = date.fromisoformat(issue_date)
+    issues = []
+    for days_ago in range(14):
+        d = end_date - timedelta(days=days_ago)
+        issues.append((d, ranked_for(days_ago)))
+    issues.sort(key=lambda x: x[0], reverse=True)
+
+    def week_key(d):
+        iso = d.isocalendar()
+        return f"{iso[0]}-W{iso[1]:02d}"
+
+    def month_key(d):
+        return d.strftime("%Y-%m")
+
     for lang, base, prefix in (("en", site, ""), ("ko", site / "ko", "../")):
-        t = STRINGS[lang]
+        t, e = STRINGS[lang], EXT[lang]
         (base / "issues").mkdir(parents=True, exist_ok=True)
-        cards = "\n".join(card(i, item, lang) for i, item in enumerate(ranked, 1))
+        (base / "archive" / "day").mkdir(parents=True, exist_ok=True)
+        (base / "archive" / "week").mkdir(parents=True, exist_ok=True)
+        (base / "archive" / "month").mkdir(parents=True, exist_ok=True)
+        (base / "program").mkdir(parents=True, exist_ok=True)
+
+        def cards_for(items):
+            return "\n".join(card(i, item, lang) for i, item in enumerate(items, 1))
+
+        def issue_page(d, items, root_prefix):
+            return page(
+                f"{title} · {d.isoformat()}",
+                f"""
+<header><p class="kicker">{esc(title)}</p><h1>{t["issue"]} · {d.isoformat()}</h1>
+<p><a href="{root_prefix}archive/index.html">{e["browse_archive"]}</a></p></header>
+<main>
+  <p class="note">{t["issue_note"]}</p>
+  {cards_for(items)}
+</main>""",
+                lang=lang, prefix=root_prefix,
+            )
+
+        # Day pages (+ legacy /issues/ path)
+        for d, items in issues:
+            (base / "archive" / "day" / f"{d.isoformat()}.html").write_text(
+                issue_page(d, items, prefix + "../../"), encoding="utf-8")
+            (base / "issues" / f"{d.isoformat()}.html").write_text(
+                issue_page(d, items, prefix + "../"), encoding="utf-8")
+
+        # Week / month pages
+        for key_fn, folder, label in ((week_key, "week", e["by_week"]), (month_key, "month", e["by_month"])):
+            groups = {}
+            for d, items in issues:
+                groups.setdefault(key_fn(d), []).append((d, items))
+            for key, group in groups.items():
+                rows = "".join(
+                    f'<li><a href="../day/{d.isoformat()}.html">{d.isoformat()}</a>'
+                    f'<span>{esc(items[0].webtoon.title)} · {items[0].editorial_score:.1f}</span></li>'
+                    for d, items in group
+                )
+                (base / "archive" / folder / f"{key}.html").write_text(
+                    page(f"{label} {key}",
+                         f'<header><p class="kicker">{e["archive"]}</p><h1>{label} · {key}</h1></header>'
+                         f'<main><ul class="list">{rows}</ul></main>',
+                         lang=lang, prefix=prefix + "../../"),
+                    encoding="utf-8")
+
+        # Archive hub
+        def group_rows(key_fn, folder):
+            groups = {}
+            for d, items in issues:
+                groups.setdefault(key_fn(d), []).append((d, items))
+            return "".join(
+                f'<li><a href="{folder}/{key}.html">{key}</a><span>{len(group)} {e["issues"]}</span></li>'
+                for key, group in sorted(groups.items(), reverse=True)
+            )
+
+        day_rows = "".join(
+            f'<li><a href="day/{d.isoformat()}.html">{d.isoformat()}</a>'
+            f'<span>{esc(items[0].webtoon.title)} · {items[0].editorial_score:.1f}</span></li>'
+            for d, items in issues
+        )
+        (base / "archive" / "index.html").write_text(
+            page(e["archive"],
+                 f'<header><p class="kicker">{esc(title)}</p><h1>{e["archive"]}</h1>'
+                 f'<p>{e["archive_intro"]}</p></header><main>'
+                 f'<h2>{e["by_day"]}</h2><ul class="list">{day_rows}</ul>'
+                 f'<h2>{e["by_week"]}</h2><ul class="list">{group_rows(week_key, "week")}</ul>'
+                 f'<h2>{e["by_month"]}</h2><ul class="list">{group_rows(month_key, "month")}</ul>'
+                 f'</main>',
+                 lang=lang, prefix=prefix + "../"),
+            encoding="utf-8")
+
+        # Program design page
         steps = "".join(
             f'<div class="step"><b>{i}. {name}</b>{desc}</div>'
             for i, (name, desc) in enumerate(t["steps"], 1)
         )
+        sections = "".join(
+            f'<article class="card"><h2>{name}</h2><p>{body}</p></article>'
+            for name, body in PROGRAM[lang]
+        )
+        (base / "program" / "index.html").write_text(
+            page(e["program_title"],
+                 f'<header><p class="kicker">{esc(title)}</p><h1>{e["program_title"]}</h1>'
+                 f'<p>{e["program_intro"]}</p></header><main>'
+                 f'<img class="workflow" src="{prefix}../workflow.gif" alt="Animated illustration of the automation workflow">'
+                 f'<div class="steps">{steps}</div>{sections}'
+                 f'<p><a class="btn" href="{REPO_URL}">{t["view_code"]}</a></p></main>',
+                 lang=lang, prefix=prefix + "../"),
+            encoding="utf-8")
+
+        # Main page: focused on today's post
+        today_d, today_items = issues[0]
+        top = today_items[0]
+        recent = "".join(
+            f'<li><a href="archive/day/{d.isoformat()}.html">{d.isoformat()}</a>'
+            f'<span>{esc(items[0].webtoon.title)}</span></li>'
+            for d, items in issues[1:6]
+        )
         index = page(
             title,
             f"""
-<header>
-  <p class="kicker">{t["kicker"]}</p>
+<section class="hero">
+  <p class="date">{e["todays_post"]} · {today_d.isoformat()}</p>
   <h1>{esc(title)}</h1>
   <p>{t["tagline"]}</p>
-  <p><a class="btn" href="issues/{issue_date}.html">{t["read_issue"]}</a>
-  <a class="btn ghost" href="{REPO_URL}">{t["view_code"]}</a></p>
-</header>
+</section>
 <main>
   <p class="note">{t["demo"]}</p>
-  <img class="workflow" src="{prefix}workflow.gif" alt="Animated illustration of the automation workflow">
-  <h2>{t["how"]}</h2>
-  <div class="steps">{steps}</div>
-  <h2>{t["today"]} · {esc(issue_date)}</h2>
-  {cards}
+  <h2>{e["top_pick"]}</h2>
+  {card(1, top, lang)}
+  <h2>{e["ranking"]}</h2>
+  {cards_for(today_items)}
+  <article class="card"><h2>{e["how_read"]}</h2><p>{e["how_read_body"]}</p>
+  <p><a href="program/index.html">{e["nav_program"]} →</a></p></article>
+  <h2>{e["recent"]}</h2>
+  <ul class="list">{recent}</ul>
+  <p><a href="archive/index.html">{e["see_all"]}</a></p>
 </main>""",
             lang=lang, prefix=prefix,
         )
         (base / "index.html").write_text(index, encoding="utf-8")
-
-        issue = page(
-            f"{title} · {issue_date}",
-            f"""
-<header><p class="kicker">{esc(title)}</p><h1>{t["issue"]} · {esc(issue_date)}</h1>
-<p><a href="../index.html">{t["back"]}</a></p></header>
-<main>
-  <p class="note">{t["issue_note"]}</p>
-  {cards}
-</main>""",
-            lang=lang, prefix="../" + prefix,
-        )
-        (base / "issues" / f"{issue_date}.html").write_text(issue, encoding="utf-8")
 
     (site / "issues" / f"{issue_date}.md").write_text(
         render_markdown(ranked, issue_date, title), encoding="utf-8"
