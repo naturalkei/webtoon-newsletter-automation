@@ -27,6 +27,10 @@ def build_parser() -> argparse.ArgumentParser:
     feeds.add_argument("--config", default="config/feeds.json")
     feeds.add_argument("--max", type=int, default=10, help="Max mentions per feed")
     feeds.add_argument("--out", help="Write mentions JSON here (default: stdout)")
+    img = sub.add_parser("research-images",
+                         help="Research attributed cover images (Google CSE/Openverse/Wikimedia)")
+    img.add_argument("--input", default="data/sample_webtoons.json")
+    img.add_argument("--out", default="data/image-research.json")
     return parser
 
 
@@ -85,6 +89,16 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps({"feeds": len(config.get("feeds", [])), "mentions": len(mentions), "out": args.out}))
         else:
             print(payload)
+        return 0
+    if args.command == "research-images":
+        from pathlib import Path
+        from .images import research_covers
+        records = json.loads(Path(args.input).read_text(encoding="utf-8"))
+        if isinstance(records, dict):
+            records = records.get("webtoons", [])
+        found = research_covers(records)
+        Path(args.out).write_text(json.dumps(found, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps({"researched": len(records), "found": len(found), "out": args.out}))
         return 0
     return 2
 

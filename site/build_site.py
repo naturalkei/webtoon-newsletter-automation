@@ -328,6 +328,15 @@ def cover_svg(webtoon, lang: str) -> str:
             f'opacity="0.85" font-family="sans-serif">{esc(genre)}</text></svg>')
 
 
+RESEARCHED = {}
+_research_path = ROOT / "data" / "image-research.json"
+if _research_path.exists():
+    try:
+        RESEARCHED = json.loads(_research_path.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        RESEARCHED = {}
+
+
 def card(index: int, item, lang: str = "en", prefix: str = "") -> str:
     t = STRINGS[lang]
     w, r = item.webtoon, item.review
@@ -337,10 +346,17 @@ def card(index: int, item, lang: str = "en", prefix: str = "") -> str:
     if r.caution_flags:
         flags = [CAUTION_KO.get(f, f) if lang == "ko" else f for f in r.caution_flags]
         warn = f'<h3>{t["watch"]}</h3><p class="warn">{esc("; ".join(flags))}</p>'
-    credit = "출처: AI 제작 샘플 표지" if lang == "ko" else "Source: AI-generated sample cover"
+    found = RESEARCHED.get(w.id)
+    if found and found.get("image_url"):
+        src_label = "출처" if lang == "ko" else "Source"
+        credit = f'{src_label}: <a href="{esc(found.get("source_url", ""))}">{esc(found.get("credit", ""))}</a> · {esc(found.get("license", ""))}'
+        cover_img = f'<img loading="lazy" src="{esc(found["image_url"])}" alt="{esc(display_title(w, lang))}">'
+    else:
+        credit = "출처: AI 제작 샘플 표지" if lang == "ko" else "Source: AI-generated sample cover"
+        cover_img = f'<img loading="lazy" src="{prefix}assets/covers/{esc(w.id)}-{lang}.svg" alt="{esc(display_title(w, lang))}">'
     return f"""
 <article class="card">
-  <figure class="cover"><img loading="lazy" src="{prefix}assets/covers/{esc(w.id)}-{lang}.svg" alt="{esc(display_title(w, lang))}"><figcaption>{credit}</figcaption></figure>
+  <figure class="cover">{cover_img}<figcaption>{credit}</figcaption></figure>
   <h2><span class="rank">#{index}</span> {esc(display_title(w, lang))}</h2>
   <p class="meta">{esc(GENRE_KO.get(w.genre, w.genre) if lang == "ko" else w.genre)} · {esc("샘플 플랫폼" if lang == "ko" and w.platform == "Sample Platform" else w.platform)} · {t["chart"]} #{esc(w.rank)}</p>
   <div class="scores">

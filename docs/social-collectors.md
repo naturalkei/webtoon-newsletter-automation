@@ -113,3 +113,13 @@ links back to the original post, so traffic and attribution go to the creator.
   overview paragraph with recurring keywords
 - Site main page shows "오늘의 리포트 / Daily report" with key threads, and each
   buzz card carries its item summary above the source caption
+
+## Image research (2026-12-24)
+
+`images.py` + CLI `research-images` finds an attributed cover image per topic:
+1. Google Custom Search image API when GOOGLE_CSE_KEY/GOOGLE_CSE_CX secrets are set
+   (CC-rights filter), 2. Openverse (CC images), 3. Wikimedia Commons (free media).
+Queries come from genre keywords; results cache to data/image-research.json with
+creator, license and source-page URL. The site credits each image visibly and
+falls back to the AI-generated sample cover when research finds nothing.
+No image-search scraping: Google Images HTML is never parsed.

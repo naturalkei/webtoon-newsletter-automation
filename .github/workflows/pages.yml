@@ -44,6 +44,12 @@ jobs:
           else
             echo "YOUTUBE_API_KEY secret not set; skipping collection."
           fi
+      - name: Research cover images (Google CSE / Openverse / Wikimedia)
+        continue-on-error: true
+        env:
+          GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }}
+          GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
+        run: python3 -m webtoon_newsletter research-images --out data/image-research.json
       - name: Build site from the automation pipeline
         run: python3 site/build_site.py
       - uses: actions/configure-pages@v5
