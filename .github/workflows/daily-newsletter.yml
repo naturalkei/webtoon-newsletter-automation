@@ -1,0 +1,49 @@
+name: Daily webtoon newsletter draft
+
+on:
+  schedule:
+    # 23:00 UTC = 08:00 Asia/Seoul the next day.
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+
+      - name: Generate newsletter draft from sample data
+        env:
+          PYTHONPATH: src
+          TZ: Asia/Seoul
+        run: |
+          python -m webtoon_newsletter run \
+            --input data/sample_webtoons.json \
+            --reviews data/sample_reviews.json \
+            --config config.example.json \
+            --date "$(date +%F)" \
+            --out-dir output
+
+      - name: Upload draft for human review
+        uses: actions/upload-artifact@v4
+        with:
+          name: webtoon-newsletter-draft
+          path: output/newsletter-*.md
+          if-no-files-found: error
+
+      # Intentionally no email-sending step. Add a provider only with
+      # authorized data, secrets in GitHub Actions, and an approval gate.

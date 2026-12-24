@@ -1,0 +1,72 @@
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from datetime import date as date_type
+from pathlib import Path
+
+from .adapters import FileAdapter
+from .editorial import rank_webtoons
+from .ingest import normalize_reviews, normalize_webtoons
+from .render import render_html, render_markdown
+
+DEFAULT_CONFIG = {
+    "newsletter_title": "Rising Webtoons Daily",
+    "top_n": 5,
+    "language": "en",
+    "output_dir": "output",
+    "schedule": "daily 08:00 Asia/Seoul",
+    "email_provider": {
+        "provider": "placeholder",
+        "from_name": "",
+        "from_email": "",
+        "api_key_env": "NEWSLETTER_API_KEY",
+        "audience_id_env": "NEWSLETTER_AUDIENCE_ID",
+    },
+}
+
+
+def load_config(path: str | Path | None) -> dict:
+    config = dict(DEFAULT_CONFIG)
+    if path:
+        loaded = json.loads(Path(path).read_text(encoding="utf-8"))
+        config.update(loaded)
+    return config
+
+
+def run_pipeline(
+    webtoons_path: str | Path,
+    reviews_path: str | Path | None = None,
+    config_path: str | Path | None = None,
+    issue_date: str | None = None,
+    output_dir: str | Path | None = None,
+) -> dict:
+    config = load_config(config_path)
+    issue_date = issue_date or date_type.today().isoformat()
+    out_dir = Path(output_dir or config.get("output_dir") or "output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    adapter = FileAdapter(webtoons_path, reviews_path)
+    webtoons = normalize_webtoons(adapter.fetch_webtoons())
+    reviews = normalize_reviews(adapter.fetch_reviews())
+    reviews_by_id: dict[str, list] = defaultdict(list)
+    for review in reviews:
+        reviews_by_id[review.webtoon_id].append(review)
+
+    ranked = rank_webtoons(webtoons, reviews_by_id)[: int(config.get("top_n", 5))]
+    title = str(config.get("newsletter_title") or DEFAULT_CONFIG["newsletter_title"])
+
+    markdown = render_markdown(ranked, issue_date, title)
+    html_doc = render_html(ranked, issue_date, title)
+    md_path = out_dir / f"newsletter-{issue_date}.md"
+    html_path = out_dir / f"newsletter-{issue_date}.html"
+    md_path.write_text(markdown, encoding="utf-8")
+    html_path.write_text(html_doc, encoding="utf-8")
+
+    return {
+        "date": issue_date,
+        "items": len(ranked),
+        "markdown": str(md_path),
+        "html": str(html_path),
+        "top_title": ranked[0].webtoon.title if ranked else None,
+    }
