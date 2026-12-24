@@ -1,12 +1,4 @@
 {
-  "grandma-detective": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Name-_Mary_Bryan_%2821433711426%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Name-_Mary_Bryan_(21433711426).jpg",
-    "credit": "Tyne &amp; Wear Archives &amp; Museums",
-    "license": "No restrictions",
-    "provider": "wikimedia",
-    "query": "elderly woman detective"
-  },
   "paper-sword": {
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/002_%28swordsman%29_Book_illustrations_of_Nassausche_wapen-handelinge%2C_van_schilt%2C_spies%2C_rappier%2C_ende_targe.jpg/960px-002_%28swordsman%29_Book_illustrations_of_Nassausche_wapen-handelinge%2C_van_schilt%2C_spies%2C_rappier%2C_ende_targe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "source_url": "https://commons.wikimedia.org/wiki/File:002_(swordsman)_Book_illustrations_of_Nassausche_wapen-handelinge,_van_schilt,_spies,_rappier,_ende_targe.jpg",
@@ -14,37 +6,5 @@
     "license": "Public domain",
     "provider": "wikimedia",
     "query": "swordsman illustration"
-  },
-  "seoul-rain-office": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Drawing%2C_Study_for_%22Rainy_Season_in_the_Tropics%22%2C_1865%E2%80%9366_%28CH_18201611%29.jpg/960px-Drawing%2C_Study_for_%22Rainy_Season_in_the_Tropics%22%2C_1865%E2%80%9366_%28CH_18201611%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Drawing,_Study_for_%22Rainy_Season_in_the_Tropics%22,_1865%E2%80%9366_(CH_18201611).jpg",
-    "credit": "Frederic Edwin Church",
-    "license": "Public domain",
-    "provider": "wikimedia",
-    "query": "rainy city office window"
-  },
-  "villain-intern": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Hamlet_veut_suivre_l%27ombre_de_son_p%C3%A8re_%28Act.Ier_Sc.IV%29_%28Hamlet_wants_to_follow_his_father%27s_shadow%29_%28BM_1918%2C0629.7%29.jpg/960px-Hamlet_veut_suivre_l%27ombre_de_son_p%C3%A8re_%28Act.Ier_Sc.IV%29_%28Hamlet_wants_to_follow_his_father%27s_shadow%29_%28BM_1918%2C0629.7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Hamlet_veut_suivre_l%27ombre_de_son_p%C3%A8re_(Act.Ier_Sc.IV)_(Hamlet_wants_to_follow_his_father%27s_shadow)_(BM_1918,0629.7).jpg",
-    "credit": "Print made by: Eugène Delacroix",
-    "license": "Public domain",
-    "provider": "wikimedia",
-    "query": "villain castle illustration"
-  },
-  "deep-sea-radio": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bell_telephone_magazine_%281922%29_%2814755822872%29.jpg/960px-Bell_telephone_magazine_%281922%29_%2814755822872%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Bell_telephone_magazine_(1922)_(14755822872).jpg",
-    "credit": "Internet Archive Book Images",
-    "license": "No restrictions",
-    "provider": "wikimedia",
-    "query": "deep sea radio station illustration"
-  },
-  "tiny-dragon-cafe": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Dragon%27s_Rest_Cafe_-_geograph.org.uk_-_735566.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Dragon%27s_Rest_Cafe_-_geograph.org.uk_-_735566.jpg",
-    "credit": "Patrick",
-    "license": "CC BY-SA 2.0",
-    "provider": "wikimedia",
-    "query": "dragon cafe"
   }
 }

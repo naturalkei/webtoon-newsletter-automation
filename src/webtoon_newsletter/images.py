@@ -29,6 +29,29 @@ GENRE_QUERY = {
 }
 
 
+STOP = {"illustration", "the", "a", "of", "and"}
+
+
+def relevance(query, candidate_text):
+    """Token overlap between query and candidate title/tags, 0..1.
+
+    An irrelevant image is worse than none: callers reject below threshold.
+    """
+    q = {t for t in re.findall(r"[a-z]+", query.lower()) if t not in STOP}
+    c = set(re.findall(r"[a-z]+", (candidate_text or "").lower()))
+    if not q:
+        return 0.0
+    score = len(q & c) / len(q)
+    if c & {"illustration", "comic", "manga", "anime", "cartoon", "drawing"}:
+        score += 0.25
+    if c & {"archive", "archives", "museum", "photograph", "photo", "magazine"}:
+        score -= 0.35
+    return score
+
+
+MIN_RELEVANCE = 0.5
+
+
 def _get_json(url, opener=None, timeout=10):
     req = urllib.request.Request(url, headers=UA)
     with (opener or urllib.request.urlopen)(req, timeout=timeout) as resp:
@@ -44,7 +67,7 @@ def google_image_search(query, opener=None):
         "num": 5, "safe": "active", "rights": "cc_publicdomain,cc_attribute,cc_sharealike"})
     data = _get_json(f"https://www.googleapis.com/customsearch/v1?{params}", opener)
     for item in data.get("items", []):
-        if item.get("link"):
+        if item.get("link") and relevance(query, f"{item.get('title','')} {item.get('snippet','')}") >= MIN_RELEVANCE:
             return {"image_url": item["link"], "source_url": item.get("image", {}).get("contextLink", ""),
                     "credit": item.get("displayLink", "Google Images"), "license": "see source",
                     "provider": "google"}
@@ -56,7 +79,9 @@ def openverse_search(query, opener=None):
                                      "filter_dead": "false", "mature": "false"})
     data = _get_json(f"https://api.openverse.org/v1/images/?{params}", opener)
     for item in data.get("results", []):
-        if item.get("url") and item.get("width", 0) >= 400:
+        tags = " ".join(t.get("name", "") for t in item.get("tags") or [])
+        if item.get("url") and item.get("width", 0) >= 400 and \
+                relevance(query, f"{item.get('title','')} {tags}") >= MIN_RELEVANCE:
             return {"image_url": item["url"], "source_url": item.get("foreign_landing_url", ""),
                     "credit": item.get("creator") or "Openverse",
                     "license": f"CC {item.get('license', '').upper()} {item.get('license_version', '')}".strip(),
@@ -75,7 +100,7 @@ def wikimedia_search(query, opener=None):
         info = (page.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata") or {}
         artist = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()
-        if info.get("thumburl"):
+        if info.get("thumburl") and relevance(query, page.get("title", "")) >= MIN_RELEVANCE:
             return {"image_url": info["thumburl"], "source_url": info.get("descriptionurl", ""),
                     "credit": (artist.split("\n")[0][:60] or "Wikimedia Commons"),
                     "license": (meta.get("LicenseShortName") or {}).get("value", "free license"),
@@ -85,7 +110,7 @@ def wikimedia_search(query, opener=None):
 
 def research_image(title, genre, opener=None):
     query = GENRE_QUERY.get((genre or "").lower()) or f"{title} illustration"
-    queries = [query, query.replace(" illustration", ""), (genre or title)]
+    queries = [f"{title} webtoon", query]
     for q in queries:
         for finder in (google_image_search, openverse_search, wikimedia_search):
             for attempt in range(2):
