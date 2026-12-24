@@ -82,8 +82,17 @@ class _Paragraphs(HTMLParser):
             self._cur.append(data)
 
 
+def fetch_article(url, opener=None, timeout=6, max_chars=6000):
+    """Best-effort (body text, og:image) from the original link."""
+    text, image = _fetch_article(url, opener, timeout, max_chars)
+    return text, image
+
+
 def fetch_article_text(url, opener=None, timeout=6, max_chars=6000):
-    """Best-effort article body from the original link (Bing redirect unwrapped)."""
+    return _fetch_article(url, opener, timeout, max_chars)[0]
+
+
+def _fetch_article(url, opener=None, timeout=6, max_chars=6000):
     query = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
     if "url" in query:  # Bing News apiclick wrapper
         url = query["url"][0]
@@ -92,13 +101,18 @@ def fetch_article_text(url, opener=None, timeout=6, max_chars=6000):
         with (opener or urllib.request.urlopen)(req, timeout=timeout) as resp:
             raw = resp.read(800_000).decode("utf-8", "ignore")
     except Exception:
-        return ""
+        return "", ""
+    image = ""
+    match = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', raw) or \
+        re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', raw)
+    if match:
+        image = html.unescape(match.group(1))
     parser = _Paragraphs()
     try:
         parser.feed(raw)
     except Exception:
-        return ""
-    return " ".join(parser.paras)[:max_chars]
+        return "", image
+    return " ".join(parser.paras)[:max_chars], image
 
 
 THEMES = {
@@ -118,12 +132,15 @@ def build_report(mentions, lang="ko", fetch_articles=True):
         comments = m.get("comments") or []
         if comments:
             body = (body + " " + " ".join(comments)).strip()
-        if fetch_articles and m.get("platform") == "rss" and len(body) < 300:
-            article = fetch_article_text(m.get("url", ""))
+        image_url = m.get("image_url", "")
+        if fetch_articles and m.get("platform") == "rss" and (len(body) < 300 or not image_url):
+            article, og_image = fetch_article(m.get("url", ""))
             if article:
                 body = (body + " " + article).strip()
+            if og_image and not image_url:
+                image_url = og_image
         summary = summarize(body, m.get("title", "")) or summarize(m.get("title", ""))
-        items.append({**m, "summary": summary, "body_chars": len(body)})
+        items.append({**m, "summary": summary, "body_chars": len(body), "image_url": image_url})
     texts = [f"{i.get('title','')} {i.get('summary','')}" for i in items]
     keys = keywords(texts)
     themes = []

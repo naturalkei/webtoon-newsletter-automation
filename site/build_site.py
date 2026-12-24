@@ -60,7 +60,11 @@ footer{text-align:center;color:var(--muted);padding:32px 20px;border-top:1px sol
 .buzzcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .buzzcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0e1430}
 .buzzcard .body{padding:12px 14px}.buzzcard a{text-decoration:none;font-weight:700;color:var(--ink)}
-.buzzcard figcaption{color:var(--muted);font-size:.82rem;margin-top:8px}figure{margin:0}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.buzzcard figcaption{color:var(--muted);font-size:.82rem;margin-top:8px}figure{margin:0}
+.cover{float:right;width:150px;margin:0 0 12px 18px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.cover img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}
+.cover figcaption{font-size:.72rem;color:var(--muted);padding:6px 8px;background:var(--card)}
+@media(max-width:560px){.cover{float:none;width:100%;margin:0 0 14px}.cover img{aspect-ratio:16/9}}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
 code{background:#0e1430;border:1px solid var(--line);border-radius:6px;padding:1px 6px}pre{background:#0e1430;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto}
 .lang{text-align:center;padding:18px 0 0}.lang a{margin:0 8px;text-decoration:none;font-weight:700}.lang a[aria-current]{color:var(--accent);text-decoration:underline}
 img.workflow{width:100%;border-radius:18px;border:1px solid var(--line);margin:20px 0}
@@ -288,7 +292,43 @@ def sentiment_label(score: float, lang: str = "en") -> str:
     return labels[4]
 
 
-def card(index: int, item, lang: str = "en") -> str:
+COVER_PALETTES = [("#f97316", "#7c2d12"), ("#38bdf8", "#0c4a6e"), ("#a78bfa", "#4c1d95"),
+                  ("#34d399", "#064e3b"), ("#f472b6", "#831843"), ("#facc15", "#713f12"),
+                  ("#60a5fa", "#1e3a8a"), ("#fb7185", "#881337")]
+
+
+def cover_svg(webtoon, lang: str) -> str:
+    """AI-generated sample cover art (fictional titles have no real covers)."""
+    seed = sum(ord(c) for c in webtoon.id)
+    c1, c2 = COVER_PALETTES[seed % len(COVER_PALETTES)]
+    title = display_title(webtoon, lang)
+    words, lines, cur = title.replace(",", " ").split(), [], ""
+    for word in words:
+        if len(cur) + len(word) > 9 and cur:
+            lines.append(cur); cur = word
+        else:
+            cur = f"{cur} {word}".strip()
+    if cur:
+        lines.append(cur)
+    text = "".join(
+        f'<text x="150" y="{300 + i * 44}" text-anchor="middle" font-size="34" '
+        f'font-weight="800" fill="#ffffff" font-family="sans-serif">{esc(line)}</text>'
+        for i, line in enumerate(lines[:3]))
+    genre = GENRE_KO.get(webtoon.genre, webtoon.genre) if lang == "ko" else webtoon.genre
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">'
+            f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient></defs>'
+            f'<rect width="300" height="400" fill="url(#g)"/>'
+            f'<circle cx="{60 + seed % 180}" cy="{80 + seed % 60}" r="70" fill="#ffffff" opacity="0.18"/>'
+            f'<circle cx="{220 - seed % 120}" cy="180" r="46" fill="#ffffff" opacity="0.12"/>'
+            f'<text x="150" y="120" text-anchor="middle" font-size="64" font-weight="900" '
+            f'fill="#ffffff" opacity="0.92" font-family="sans-serif">{esc(title[:1])}</text>'
+            f'{text}'
+            f'<text x="150" y="372" text-anchor="middle" font-size="17" fill="#ffffff" '
+            f'opacity="0.85" font-family="sans-serif">{esc(genre)}</text></svg>')
+
+
+def card(index: int, item, lang: str = "en", prefix: str = "") -> str:
     t = STRINGS[lang]
     w, r = item.webtoon, item.review
     themes = "".join(f"<span>{esc(THEME_KO.get(x, x) if lang == 'ko' else x)}</span>" for x in r.themes)
@@ -297,8 +337,10 @@ def card(index: int, item, lang: str = "en") -> str:
     if r.caution_flags:
         flags = [CAUTION_KO.get(f, f) if lang == "ko" else f for f in r.caution_flags]
         warn = f'<h3>{t["watch"]}</h3><p class="warn">{esc("; ".join(flags))}</p>'
+    credit = "출처: AI 제작 샘플 표지" if lang == "ko" else "Source: AI-generated sample cover"
     return f"""
 <article class="card">
+  <figure class="cover"><img loading="lazy" src="{prefix}assets/covers/{esc(w.id)}-{lang}.svg" alt="{esc(display_title(w, lang))}"><figcaption>{credit}</figcaption></figure>
   <h2><span class="rank">#{index}</span> {esc(display_title(w, lang))}</h2>
   <p class="meta">{esc(GENRE_KO.get(w.genre, w.genre) if lang == "ko" else w.genre)} · {esc("샘플 플랫폼" if lang == "ko" and w.platform == "Sample Platform" else w.platform)} · {t["chart"]} #{esc(w.rank)}</p>
   <div class="scores">
@@ -359,6 +401,11 @@ def main() -> None:
     if site.exists():
         shutil.rmtree(site)
     (site / "issues").mkdir(parents=True)
+    covers = site / "assets" / "covers"
+    covers.mkdir(parents=True)
+    for w in webtoons:
+        for lang in ("en", "ko"):
+            (covers / f"{w.id}-{lang}.svg").write_text(cover_svg(w, lang), encoding="utf-8")
     for asset in ("workflow.gif", "workflow.svg"):
         src = ROOT / "assets" / asset
         if src.exists():
@@ -425,8 +472,9 @@ def main() -> None:
         (base / "archive" / "month").mkdir(parents=True, exist_ok=True)
         (base / "program").mkdir(parents=True, exist_ok=True)
 
-        def cards_for(items):
-            return "\n".join(card(i, item, lang) for i, item in enumerate(items, 1))
+        def cards_for(items, root_prefix=None):
+            return "\n".join(card(i, item, lang, prefix if root_prefix is None else root_prefix)
+                             for i, item in enumerate(items, 1))
 
         def issue_page(d, items, root_prefix):
             return page(
@@ -436,7 +484,7 @@ def main() -> None:
 <p><a href="{root_prefix}archive/index.html">{e["browse_archive"]}</a></p></header>
 <main>
   <p class="note">{t["issue_note"]}</p>
-  {cards_for(items)}
+  {cards_for(items, root_prefix)}
 </main>""",
                 lang=lang, prefix=root_prefix,
             )
@@ -564,7 +612,7 @@ def main() -> None:
 <main>
   <p class="note">{t["demo"]}</p>
   <h2>{e["top_pick"]}</h2>
-  {card(1, top, lang)}
+  {card(1, top, lang, prefix)}
   <h2>{e["ranking"]}</h2>
   {cards_for(today_items)}
   <article class="card"><h2>{e["how_read"]}</h2><p>{e["how_read_body"]}</p>
