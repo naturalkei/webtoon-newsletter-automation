@@ -524,7 +524,7 @@ def main() -> None:
         rss_path = ROOT / "data" / "social-rss.json"
         if rss_path.exists():
             try:
-                rss_mentions = json.loads(rss_path.read_text(encoding="utf-8")).get("mentions", [])[:5]
+                rss_mentions = json.loads(rss_path.read_text(encoding="utf-8")).get("mentions", [])[:8]
             except (ValueError, OSError):
                 rss_mentions = []
         if mentions or rss_mentions:
