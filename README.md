@@ -86,7 +86,8 @@ and have a human editor verify every issue before sending.
 ## Website (GitHub Pages)
 
 The automation result is published as a website:
-**https://naturalkei.github.io/webtoon-newsletter-automation/**
+**https://naturalkei.github.io/webtoon-newsletter-automation/** (English, default) ·
+**https://naturalkei.github.io/webtoon-newsletter-automation/ko/** (한국어)
 
 `site/build_site.py` runs the same pipeline and renders a static site
 (landing page, today's ranked briefing, dated issue pages, workflow GIF)
