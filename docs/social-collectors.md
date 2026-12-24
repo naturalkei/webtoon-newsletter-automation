@@ -78,3 +78,15 @@ NAVER API HUB requires a NAVER Cloud account with a registered payment card
 even though the Search API is temporarily free. We skipped it and collect
 keyless RSS instead: Bing News webtoon search feeds by default, configurable
 in `config/feeds.json` (add Naver Blog RSS URLs there — no key, no card).
+
+## Verification layer (2026-12-24)
+
+Every collected YouTube mention passes `verification.py` before publishing:
+spam/scam screen (off-platform lures, money promises, link farms), clickbait
+and fake-news wording screen, AI-automation disclosure screen, channel
+credibility (subscribers, upload volume, channel age via channels.list),
+engagement sanity (like/view, comment/view via videos.list), and a
+fact-check step that corroborates title claims against RSS headlines and
+independent channels. Verdicts: verified / likely_ok / unverified / flagged.
+Only verified and likely_ok appear on the site, with a trust score; the full
+JSON keeps reasons and flags for human audit.

@@ -27,6 +27,11 @@ jobs:
           python-version: "3.12"
       - name: Run tests
         run: PYTHONPATH=src python3 -m unittest discover -s tests -v
+      - name: Collect RSS mentions (no key needed)
+        env:
+          PYTHONPATH: src
+        continue-on-error: true
+        run: python3 -m webtoon_newsletter collect-feeds --config config/feeds.json --max 10 --out data/social-rss.json
       - name: Collect YouTube Shorts mentions (if secret is set)
         env:
           PYTHONPATH: src
@@ -35,15 +40,10 @@ jobs:
         run: |
           if [ -n "$YOUTUBE_API_KEY" ]; then
             python3 -m webtoon_newsletter collect --platform youtube \
-              --query "웹툰 추천" --max 10 --out data/social-youtube.json
+              --query "웹툰 추천" --max 10 --corroborate data/social-rss.json --out data/social-youtube.json
           else
             echo "YOUTUBE_API_KEY secret not set; skipping collection."
           fi
-      - name: Collect RSS mentions (no key needed)
-        env:
-          PYTHONPATH: src
-        continue-on-error: true
-        run: python3 -m webtoon_newsletter collect-feeds --config config/feeds.json --max 10 --out data/social-rss.json
       - name: Build site from the automation pipeline
         run: python3 site/build_site.py
       - uses: actions/configure-pages@v5

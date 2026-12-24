@@ -89,9 +89,11 @@ def youtube_search(query: str, max_results: int = 25, shorts_only: bool = True,
     url = "https://www.googleapis.com/youtube/v3/search?" + urllib.parse.urlencode(params)
     data = _get_json(url, opener=opener)
     mentions = []
+    channel_ids = {}
     for item in data.get("items", []):
         video_id = item.get("id", {}).get("videoId", "")
         snippet = item.get("snippet", {})
+        channel_ids[video_id] = snippet.get("channelId", "")
         mentions.append(SocialMention(
             platform="youtube", id=video_id,
             title=snippet.get("title", ""), text=snippet.get("description", ""),
@@ -100,7 +102,42 @@ def youtube_search(query: str, max_results: int = 25, shorts_only: bool = True,
             author=snippet.get("channelTitle", ""),
             published_at=snippet.get("publishedAt", ""), query=query,
         ))
+    _enrich_youtube(mentions, channel_ids, key, opener)
     return mentions
+
+
+def _enrich_youtube(mentions, channel_ids, key, opener) -> None:
+    """Add video + channel statistics for the verification layer (2 quota units)."""
+    if not mentions:
+        return
+    try:
+        video_url = "https://www.googleapis.com/youtube/v3/videos?" + urllib.parse.urlencode({
+            "part": "statistics", "id": ",".join(m.id for m in mentions), "key": key})
+        stats = {i["id"]: i.get("statistics", {})
+                 for i in _get_json(video_url, opener=opener).get("items", [])}
+        unique_channels = sorted({c for c in channel_ids.values() if c})
+        channels = {}
+        if unique_channels:
+            channel_url = "https://www.googleapis.com/youtube/v3/channels?" + urllib.parse.urlencode({
+                "part": "statistics,snippet", "id": ",".join(unique_channels), "key": key})
+            channels = {i["id"]: i for i in _get_json(channel_url, opener=opener).get("items", [])}
+    except Exception:
+        return  # verification still works on text signals alone
+    for m in mentions:
+        v = stats.get(m.id, {})
+        for src, dst in (("viewCount", "view_count"), ("likeCount", "like_count"),
+                         ("commentCount", "comment_count")):
+            if v.get(src) is not None:
+                m.metrics[dst] = int(v[src])
+        channel = channels.get(channel_ids.get(m.id, ""), {})
+        cstats = channel.get("statistics", {})
+        if cstats.get("subscriberCount") is not None:
+            m.metrics["channel_subscribers"] = int(cstats["subscriberCount"])
+        if cstats.get("videoCount") is not None:
+            m.metrics["channel_video_count"] = int(cstats["videoCount"])
+        created = channel.get("snippet", {}).get("publishedAt")
+        if created:
+            m.metrics["channel_created_at"] = created
 
 
 # --- X ----------------------------------------------------------------------

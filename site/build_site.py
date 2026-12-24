@@ -214,7 +214,7 @@ EXT = {
         "program_intro": "How the automation is designed: pipeline, scoring, review analysis, editorial storytelling, and automatic deployment.",
         "recent": "Recent issues", "see_all": "See all in the archive →",
         "buzz": "Community buzz · YouTube Shorts",
-        "buzz_note": "Live mentions collected via the official YouTube Data API.",
+        "buzz_note": "Live mentions via the official YouTube Data API, filtered for spam, AI-automation and clickbait; ✓ = trust score.",
         "rss_buzz": "Community buzz · RSS headlines",
         "rss_note": "Keyless RSS collection (Bing News webtoon search + configured feeds).",
         "how_read": "How to read this briefing",
@@ -231,7 +231,7 @@ EXT = {
         "program_intro": "자동화 설계: 파이프라인, 채점, 리뷰 분석, 편집 스토리텔링, 자동 배포까지.",
         "recent": "최근 이슈", "see_all": "아카이브에서 전체 보기 →",
         "buzz": "커뮤니티 버즈 · 유튜브 쇼츠",
-        "buzz_note": "공식 YouTube Data API로 수집한 실시간 멘션입니다.",
+        "buzz_note": "공식 YouTube Data API 실시간 멘션을 스팸·AI 자동화·낚시성 기준으로 걸렀습니다. ✓ = 신뢰 점수.",
         "rss_buzz": "커뮤니티 버즈 · RSS 헤드라인",
         "rss_note": "키 없이 수집하는 RSS입니다 (Bing 뉴스 웹툰 검색 + 설정한 피드).",
         "how_read": "이 브리핑 읽는 법",
@@ -491,13 +491,14 @@ def main() -> None:
         social_path = ROOT / "data" / "social-youtube.json"
         if social_path.exists():
             try:
-                mentions = json.loads(social_path.read_text(encoding="utf-8")).get("mentions", [])[:5]
+                mentions = [m for m in json.loads(social_path.read_text(encoding="utf-8")).get("mentions", [])
+                            if m.get("verification", {}).get("verdict", "likely_ok") in ("verified", "likely_ok")][:5]
             except (ValueError, OSError):
                 mentions = []
             if mentions:
                 rows = "".join(
                     f'<li><a href="{esc(m.get("url", ""))}">{esc(m.get("title", ""))}</a>'
-                    f'<span>{esc(m.get("author", ""))}</span></li>' for m in mentions)
+                    f'<span>{esc(m.get("author", ""))} · ✓ {m.get("verification", {}).get("trust_score", "")}</span></li>' for m in mentions)
                 buzz_html = (f'<h2>{e["buzz"]}</h2><p class="note">{e["buzz_note"]}</p>'
                              f'<ul class="list">{rows}</ul>')
 
