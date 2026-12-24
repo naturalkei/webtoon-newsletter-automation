@@ -39,6 +39,7 @@ class SocialMention:
     author: str = ""
     published_at: str = ""
     metrics: dict = field(default_factory=dict)
+    comments: list = field(default_factory=list)
     query: str = ""
     # Image policy: hotlink the publisher's own thumbnail (never download or
     # rehost), always render with image_credit + a link back to url.

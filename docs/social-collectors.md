@@ -102,3 +102,14 @@ Mentions carry `image_url` + `image_credit`:
 Policy: hotlink the publisher's own image URL only — never download, rehost,
 or crop. Every image renders with a visible "Source: {credit}" caption and
 links back to the original post, so traffic and attribution go to the creator.
+
+## Daily report (2026-12-24)
+
+`report.py` reads collected items instead of just listing them:
+- YouTube: full description + top-5 comments (official commentThreads API)
+- RSS: feed text + article body fetched from the original link when reachable
+- Extractive summarization (keyword/position scoring, no LLM dependency),
+  theme clustering (IP expansion, platform moves, piracy, recommendations, AI),
+  overview paragraph with recurring keywords
+- Site main page shows "오늘의 리포트 / Daily report" with key threads, and each
+  buzz card carries its item summary above the source caption
