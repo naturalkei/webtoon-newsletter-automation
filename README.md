@@ -99,6 +99,24 @@ Asia/Seoul. Build it locally with:
 python3 site/build_site.py
 ```
 
+## Community collectors (Instagram, X, YouTube Shorts, Naver, RSS)
+
+`src/webtoon_newsletter/collectors.py` gathers community mentions through
+official APIs and public feeds only — YouTube Data API v3 (Shorts), X API v2
+recent search, Instagram Graph API Hashtag Search, Naver Search API
+(blog/cafe), and RSS/Atom (incl. Naver Blog RSS). No login scraping, no
+burner accounts. Mentions aggregate into a per-title social score and can be
+converted into review records for the sentiment pipeline. Research notes,
+quotas, and the open-source options considered (yt-dlp, trafilatura, Scrapy,
+Playwright, feedparser, and why Instaloader/twscrape/snscrape were rejected)
+are in `docs/social-collectors.md`.
+
+```bash
+export YOUTUBE_API_KEY=...
+PYTHONPATH=src python3 -m webtoon_newsletter collect \
+  --platform youtube --query "웹툰 추천" --out data/social-youtube.json
+```
+
 ## Daily automation
 
 `.github/workflows/daily-newsletter.yml` runs the tests and sample pipeline on a
