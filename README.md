@@ -83,6 +83,21 @@ placeholder for an authorized feed. Keep API keys in environment variables or
 GitHub Actions secrets. Paraphrase reviews, quote sparingly, link to originals,
 and have a human editor verify every issue before sending.
 
+## Website (GitHub Pages)
+
+The automation result is published as a website:
+**https://naturalkei.github.io/webtoon-newsletter-automation/**
+
+`site/build_site.py` runs the same pipeline and renders a static site
+(landing page, today's ranked briefing, dated issue pages, workflow GIF)
+into `_site/`. `.github/workflows/pages.yml` rebuilds and deploys it to
+GitHub Pages automatically on every push to `main` and daily at 08:00
+Asia/Seoul. Build it locally with:
+
+```bash
+python3 site/build_site.py
+```
+
 ## Daily automation
 
 `.github/workflows/daily-newsletter.yml` runs the tests and sample pipeline on a

@@ -6,3 +6,5 @@ output/*.html
 output/*.md
 !output/sample-newsletter-2026-12-24.md
 !output/sample-newsletter-2026-12-24.html
+
+_site/
