@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webtoon-newsletter-automation"
+version = "0.1.0"
+description = "Daily rising-webtoon research and review-analysis newsletter prototype"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+webtoon-newsletter = "webtoon_newsletter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
