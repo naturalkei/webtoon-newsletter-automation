@@ -123,3 +123,8 @@ Queries come from genre keywords; results cache to data/image-research.json with
 creator, license and source-page URL. The site credits each image visibly and
 falls back to the AI-generated sample cover when research finds nothing.
 No image-search scraping: Google Images HTML is never parsed.
+
+Certainty gate (2026-12-24): a researched image is used only when every
+significant title token appears in the candidate title/tags AND a
+webtoon/manhwa/comic/novel/cover context word is present. Genre-similar or
+uncertain images are never used; the AI sample cover is shown instead.

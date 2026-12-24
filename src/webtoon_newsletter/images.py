@@ -52,13 +52,27 @@ def relevance(query, candidate_text):
 MIN_RELEVANCE = 0.5
 
 
+def is_certain_match(title, candidate_text):
+    """Only accept an image we are sure depicts this exact work.
+
+    Requires every significant title token in the candidate title/tags AND
+    a webtoon/comic context word. Genre-similar images never pass.
+    """
+    title_tokens = {t for t in re.findall(r"[a-z0-9]+", title.lower())
+                    if t not in STOP and len(t) > 2}
+    cand = set(re.findall(r"[a-z0-9]+", (candidate_text or "").lower()))
+    if not title_tokens or not title_tokens.issubset(cand):
+        return False
+    return bool(cand & {"webtoon", "manhwa", "manhua", "comic", "manga", "novel", "cover"})
+
+
 def _get_json(url, opener=None, timeout=10):
     req = urllib.request.Request(url, headers=UA)
     with (opener or urllib.request.urlopen)(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8", "ignore"))
 
 
-def google_image_search(query, opener=None):
+def google_image_search(query, opener=None, title=""):
     key, cx = os.environ.get("GOOGLE_CSE_KEY"), os.environ.get("GOOGLE_CSE_CX")
     if not (key and cx):
         return None
@@ -67,21 +81,21 @@ def google_image_search(query, opener=None):
         "num": 5, "safe": "active", "rights": "cc_publicdomain,cc_attribute,cc_sharealike"})
     data = _get_json(f"https://www.googleapis.com/customsearch/v1?{params}", opener)
     for item in data.get("items", []):
-        if item.get("link") and relevance(query, f"{item.get('title','')} {item.get('snippet','')}") >= MIN_RELEVANCE:
+        if item.get("link") and is_certain_match(title, f"{item.get('title','')} {item.get('snippet','')}"):
             return {"image_url": item["link"], "source_url": item.get("image", {}).get("contextLink", ""),
                     "credit": item.get("displayLink", "Google Images"), "license": "see source",
                     "provider": "google"}
     return None
 
 
-def openverse_search(query, opener=None):
+def openverse_search(query, opener=None, title=""):
     params = urllib.parse.urlencode({"q": query, "page_size": 5, "license_type": "all",
                                      "filter_dead": "false", "mature": "false"})
     data = _get_json(f"https://api.openverse.org/v1/images/?{params}", opener)
     for item in data.get("results", []):
         tags = " ".join(t.get("name", "") for t in item.get("tags") or [])
         if item.get("url") and item.get("width", 0) >= 400 and \
-                relevance(query, f"{item.get('title','')} {tags}") >= MIN_RELEVANCE:
+                is_certain_match(title, f"{item.get('title','')} {tags}"):
             return {"image_url": item["url"], "source_url": item.get("foreign_landing_url", ""),
                     "credit": item.get("creator") or "Openverse",
                     "license": f"CC {item.get('license', '').upper()} {item.get('license_version', '')}".strip(),
@@ -89,7 +103,7 @@ def openverse_search(query, opener=None):
     return None
 
 
-def wikimedia_search(query, opener=None):
+def wikimedia_search(query, opener=None, title=""):
     params = urllib.parse.urlencode({
         "action": "query", "generator": "search", "gsrsearch": f"{query} filetype:bitmap",
         "gsrnamespace": 6, "gsrlimit": 5, "prop": "imageinfo",
@@ -100,7 +114,7 @@ def wikimedia_search(query, opener=None):
         info = (page.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata") or {}
         artist = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()
-        if info.get("thumburl") and relevance(query, page.get("title", "")) >= MIN_RELEVANCE:
+        if info.get("thumburl") and is_certain_match(title, page.get("title", "")):
             return {"image_url": info["thumburl"], "source_url": info.get("descriptionurl", ""),
                     "credit": (artist.split("\n")[0][:60] or "Wikimedia Commons"),
                     "license": (meta.get("LicenseShortName") or {}).get("value", "free license"),
@@ -110,12 +124,12 @@ def wikimedia_search(query, opener=None):
 
 def research_image(title, genre, opener=None):
     query = GENRE_QUERY.get((genre or "").lower()) or f"{title} illustration"
-    queries = [f"{title} webtoon", query]
+    queries = [f"{title} webtoon cover", f"{title} manhwa"]
     for q in queries:
         for finder in (google_image_search, openverse_search, wikimedia_search):
             for attempt in range(2):
                 try:
-                    found = finder(q, opener)
+                    found = finder(q, opener, title=title)
                 except Exception:
                     found = None
                 if found:
