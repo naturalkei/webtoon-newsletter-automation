@@ -125,7 +125,50 @@ CAUTION_KO = {
 GENRE_KO = {
     "comedy mystery": "코미디 미스터리", "slice of life": "일상", "fantasy romance": "판타지 로맨스",
     "wholesome fantasy": "힐링 판타지", "sci-fi action": "SF 액션",
+    "martial arts drama": "무협 드라마", "comedy fantasy": "코미디 판타지", "thriller": "스릴러",
 }
+
+
+
+TITLE_KO = {
+    "moonlit-bakery": "달빛 베이커리",
+    "orbit-academy": "궤도 아카데미 제로",
+    "grandma-detective": "할머니 탐정단",
+    "paper-sword": "종이검 연대기",
+    "seoul-rain-office": "서울, 비 오는 사무실",
+    "villain-intern": "악당의 인턴",
+    "deep-sea-radio": "심해 라디오",
+    "tiny-dragon-cafe": "작은 용 카페",
+}
+SUMMARY_KO = {
+    "moonlit-bakery": "밤의 제빵사가 손님에게 다정한 기억 하나를 다시 살게 해주는 빵을 판다.",
+    "orbit-academy": "시험마다 중력이 바뀌는 우주정거장에서 훈련하는 생도들의 이야기.",
+    "grandma-detective": "은퇴한 이웃들이 장 보러 가는 길에 작은 마을의 미스터리를 해결한다.",
+    "paper-sword": "서예가의 붓놀림이 쇠락해가는 검술 문파의 비기가 된다.",
+    "seoul-rain-office": "장마철, 동료들이 우산과 점심, 그리고 두 번째 기회를 나눈다.",
+    "villain-intern": "마왕의 성에서 인사평가를 견뎌내려는 인턴의 생존기.",
+    "deep-sea-radio": "심야 진행자가 아직 일어나지 않은 청취자들의 전화를 받는다.",
+    "tiny-dragon-cafe": "손바닥만 한 용이 라테 아트와 손님 응대를 배워간다.",
+}
+KEYWORD_KO = {
+    "funny": "웃김", "wholesome": "따뜻함", "characters": "캐릭터", "feel": "느낌",
+    "like": "좋음", "life": "일상", "heartwarming": "훈훈함", "painfully": "아련함",
+    "relatable": "공감", "emotional": "감동", "beautiful": "아름다움", "artwork": "작화",
+    "gripping": "몰입감", "action": "액션", "great": "훌륭함", "mystery": "미스터리",
+    "twist": "반전", "cute": "귀여움", "pure": "순수함", "healing": "힐링",
+}
+
+
+def display_title(webtoon, lang: str) -> str:
+    if lang == "ko":
+        return TITLE_KO.get(webtoon.id, webtoon.title)
+    return webtoon.title
+
+
+def display_summary(webtoon, lang: str) -> str:
+    if lang == "ko":
+        return SUMMARY_KO.get(webtoon.id, webtoon.summary)
+    return webtoon.summary
 
 
 def trend_reasons_ko(item) -> str:
@@ -232,21 +275,21 @@ def card(index: int, item, lang: str = "en") -> str:
     t = STRINGS[lang]
     w, r = item.webtoon, item.review
     themes = "".join(f"<span>{esc(THEME_KO.get(x, x) if lang == 'ko' else x)}</span>" for x in r.themes)
-    keywords = "".join(f"<span>{esc(k)}</span>" for k in r.keywords)
+    keywords = "".join(f"<span>{esc(KEYWORD_KO.get(k, k) if lang == 'ko' else k)}</span>" for k in r.keywords)
     warn = ""
     if r.caution_flags:
         flags = [CAUTION_KO.get(f, f) if lang == "ko" else f for f in r.caution_flags]
         warn = f'<h3>{t["watch"]}</h3><p class="warn">{esc("; ".join(flags))}</p>'
     return f"""
 <article class="card">
-  <h2><span class="rank">#{index}</span> {esc(w.title)}</h2>
-  <p class="meta">{esc(GENRE_KO.get(w.genre, w.genre) if lang == "ko" else w.genre)} · {esc(w.platform)} · {t["chart"]} #{esc(w.rank)}</p>
+  <h2><span class="rank">#{index}</span> {esc(display_title(w, lang))}</h2>
+  <p class="meta">{esc(GENRE_KO.get(w.genre, w.genre) if lang == "ko" else w.genre)} · {esc("샘플 플랫폼" if lang == "ko" and w.platform == "Sample Platform" else w.platform)} · {t["chart"]} #{esc(w.rank)}</p>
   <div class="scores">
     <span class="score">{t["editorial"]} <b>{item.editorial_score:.1f}</b>/100</span>
     <span class="score">{t["trend"]} <b>{item.trend_score:.1f}</b>/100</span>
     <span class="score">{t["reviews"]} <b>{r.review_count}</b> · {sentiment_label(r.sentiment_score, lang)}</span>
   </div>
-  <p>{esc(w.summary)}</p>
+  <p>{esc(display_summary(w, lang))}</p>
   <h3>{t["why"]}</h3><p>{esc(trend_reasons_ko(item) if lang == "ko" else "; ".join(item.trend_reasons))}.</p>
   <h3>{t["angle"]}</h3><p>{esc(angle_ko(item) if lang == "ko" else item.story_angle)}</p>
   <h3>{t["saying"]}</h3>
@@ -377,7 +420,7 @@ def main() -> None:
             for key, group in groups.items():
                 rows = "".join(
                     f'<li><a href="../day/{d.isoformat()}.html">{d.isoformat()}</a>'
-                    f'<span>{esc(items[0].webtoon.title)} · {items[0].editorial_score:.1f}</span></li>'
+                    f'<span>{esc(display_title(items[0].webtoon, lang))} · {items[0].editorial_score:.1f}</span></li>'
                     for d, items in group
                 )
                 (base / "archive" / folder / f"{key}.html").write_text(
@@ -399,7 +442,7 @@ def main() -> None:
 
         day_rows = "".join(
             f'<li><a href="day/{d.isoformat()}.html">{d.isoformat()}</a>'
-            f'<span>{esc(items[0].webtoon.title)} · {items[0].editorial_score:.1f}</span></li>'
+            f'<span>{esc(display_title(items[0].webtoon, lang))} · {items[0].editorial_score:.1f}</span></li>'
             for d, items in issues
         )
         (base / "archive" / "index.html").write_text(
@@ -437,7 +480,7 @@ def main() -> None:
         top = today_items[0]
         recent = "".join(
             f'<li><a href="archive/day/{d.isoformat()}.html">{d.isoformat()}</a>'
-            f'<span>{esc(items[0].webtoon.title)}</span></li>'
+            f'<span>{esc(display_title(items[0].webtoon, lang))}</span></li>'
             for d, items in issues[1:6]
         )
         index = page(
