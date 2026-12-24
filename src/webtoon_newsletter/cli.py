@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from .collectors import COLLECTORS, collect
+from .collectors import COLLECTORS, collect, rss_collect
 from .pipeline import run_pipeline
 
 
@@ -21,6 +21,10 @@ def build_parser() -> argparse.ArgumentParser:
     col.add_argument("--query", required=True, help="Search query, hashtag, or RSS feed URL")
     col.add_argument("--max", type=int, default=30, help="Max mentions to collect")
     col.add_argument("--out", help="Write mentions JSON here (default: stdout)")
+    feeds = sub.add_parser("collect-feeds", help="Collect all RSS feeds from a config file")
+    feeds.add_argument("--config", default="config/feeds.json")
+    feeds.add_argument("--max", type=int, default=10, help="Max mentions per feed")
+    feeds.add_argument("--out", help="Write mentions JSON here (default: stdout)")
     return parser
 
 
@@ -43,6 +47,26 @@ def main(argv: list[str] | None = None) -> int:
             from pathlib import Path
             Path(args.out).write_text(payload, encoding="utf-8")
             print(json.dumps({"platform": args.platform, "mentions": len(mentions), "out": args.out}))
+        else:
+            print(payload)
+        return 0
+    if args.command == "collect-feeds":
+        from pathlib import Path
+        config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+        mentions = []
+        for feed in config.get("feeds", []):
+            try:
+                found = rss_collect(feed["url"], max_results=args.max)
+            except Exception as exc:  # one bad feed must not kill the run
+                print(json.dumps({"feed": feed.get("name"), "error": str(exc)}))
+                continue
+            for m in found:
+                d = m.to_dict(); d["author"] = d["author"] or feed.get("name", "")
+                mentions.append(d)
+        payload = json.dumps({"mentions": mentions}, ensure_ascii=False, indent=2)
+        if args.out:
+            Path(args.out).write_text(payload, encoding="utf-8")
+            print(json.dumps({"feeds": len(config.get("feeds", [])), "mentions": len(mentions), "out": args.out}))
         else:
             print(payload)
         return 0

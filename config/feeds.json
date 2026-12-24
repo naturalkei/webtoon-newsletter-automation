@@ -1,0 +1,7 @@
+{
+  "feeds": [
+    {"name": "Bing News · 웹툰", "url": "https://www.bing.com/news/search?q=%EC%9B%B9%ED%88%B0&format=rss"},
+    {"name": "Bing News · webtoon", "url": "https://www.bing.com/news/search?q=webtoon&format=rss"}
+  ],
+  "_comment": "Add Naver Blog RSS here: https://rss.blog.naver.com/{blog_id}.xml — no key or card needed."
+}

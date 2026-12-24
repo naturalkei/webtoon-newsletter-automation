@@ -71,3 +71,10 @@ PYTHONPATH=src python3 -m webtoon_newsletter collect --platform rss --query "htt
 - Keys live in environment variables / GitHub Actions secrets, never in git.
 - Social buzz is a signal, not a ranking: it complements trend score and a
   human editor still approves every issue.
+
+## Decision (2026-12-24): Naver skipped, RSS instead
+
+NAVER API HUB requires a NAVER Cloud account with a registered payment card
+even though the Search API is temporarily free. We skipped it and collect
+keyless RSS instead: Bing News webtoon search feeds by default, configurable
+in `config/feeds.json` (add Naver Blog RSS URLs there — no key, no card).

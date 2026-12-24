@@ -39,6 +39,11 @@ jobs:
           else
             echo "YOUTUBE_API_KEY secret not set; skipping collection."
           fi
+      - name: Collect RSS mentions (no key needed)
+        env:
+          PYTHONPATH: src
+        continue-on-error: true
+        run: python3 -m webtoon_newsletter collect-feeds --config config/feeds.json --max 10 --out data/social-rss.json
       - name: Build site from the automation pipeline
         run: python3 site/build_site.py
       - uses: actions/configure-pages@v5
