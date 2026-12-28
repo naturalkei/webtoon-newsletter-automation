@@ -24,6 +24,7 @@ from webtoon_newsletter.editorial import attributable_only, rank_webtoons, selec
 from webtoon_newsletter.ingest import normalize_reviews, normalize_webtoons  # noqa: E402
 from webtoon_newsletter.pipeline import load_config, seoul_today  # noqa: E402
 from webtoon_newsletter.render import render_html, render_markdown  # noqa: E402
+from webtoon_newsletter.analysis import analyze  # noqa: E402
 from webtoon_newsletter.planning import build_post_plan, split_mentions  # noqa: E402
 from webtoon_newsletter.report import build_report  # noqa: E402
 
@@ -449,6 +450,48 @@ def main() -> None:
                 f'</div></figure>')
         return f'<div class="buzzgrid">{"".join(cards)}</div>'
 
+    def deep_section(items, report, lang):
+        if not items:
+            return ""
+        a = analyze(items, report["themes"] if report else [], lang=lang)
+        ko = lang == "ko"
+        brief = "".join(f"<li>{esc(b)}</li>" for b in a["brief"])
+        entities = "".join(
+            f'<tr><td>{esc(e["name"])}</td><td>{e["count"]}</td><td>{e["share"]}%</td>'
+            f'<td>{esc("·".join(e["platforms"]))}</td></tr>' for e in a["entities"][:8])
+        genres = "".join(
+            f'<tr><td>{esc(g["name"])}</td><td>{g["count"]}</td><td>{g["share"]}%</td></tr>'
+            for g in a["genres"][:8])
+        signals = "".join(
+            f'<tr><td>{esc(t["name"])}</td><td>{t["count"]} ({t["share"]}%)</td>'
+            f'<td>{t["strength"]}</td><td>{t["avg_trust"] or "-"}</td>'
+            f'<td>{esc(t["implication"])}</td></tr>' for t in a["theme_signals"])
+        watch = "".join(f"<li>{esc(w)}</li>" for w in a["watchlist"])
+        risks = "".join(f"<li>{esc(r)}</li>" for r in a["risks"])
+        L = ({"brief": "핵심 요약 (수집 근거 기반)", "entity": "주체별 언급", "genre": "장르 수요 신호",
+              "signal": "흐름별 신호 강도·함의", "watch": "지켜볼 것", "risk": "리스크·한계",
+              "name": "이름", "count": "건수", "share": "비중", "where": "확인 채널",
+              "strength": "강도/100", "trust": "평균 신뢰", "impl": "함의"}
+             if ko else
+             {"brief": "Executive brief (evidence-based)", "entity": "Entity mentions",
+              "genre": "Genre demand signals", "signal": "Theme signal strength & implications",
+              "watch": "Watchlist", "risk": "Risks & limits", "name": "Name", "count": "Items",
+              "share": "Share", "where": "Channels", "strength": "Strength/100",
+              "trust": "Avg trust", "impl": "Implication"})
+        html = f'<h3>{L["brief"]}</h3><ul class="list">{brief}</ul>'
+        if entities:
+            html += (f'<h3>{L["entity"]}</h3><table><tr><th>{L["name"]}</th><th>{L["count"]}</th>'
+                     f'<th>{L["share"]}</th><th>{L["where"]}</th></tr>{entities}</table>')
+        if genres:
+            html += (f'<h3>{L["genre"]}</h3><table><tr><th>{L["name"]}</th><th>{L["count"]}</th>'
+                     f'<th>{L["share"]}</th></tr>{genres}</table>')
+        if signals:
+            html += (f'<h3>{L["signal"]}</h3><table><tr><th>{L["name"]}</th><th>{L["count"]}</th>'
+                     f'<th>{L["strength"]}</th><th>{L["trust"]}</th><th>{L["impl"]}</th></tr>{signals}</table>')
+        html += f'<h3>{L["watch"]}</h3><ul class="list">{watch}</ul>'
+        html += f'<h3>{L["risk"]}</h3><ul class="list">{risks}</ul>'
+        return html
+
     # --- Archive: today + previous 13 days (deterministic sample variation) ---
     def ranked_for(days_ago: int):
         if days_ago == 0:
@@ -593,7 +636,7 @@ def main() -> None:
             encoding="utf-8")
 
         # Community buzz (live YouTube mentions when collected)
-        buzz_html = report_html = toon_html = novel_html = plan_section = ""
+        buzz_html = report_html = toon_html = novel_html = plan_section = deep_toon = deep_novel = ""
         mentions, rss_mentions = [], []
         social_path = ROOT / "data" / "social-youtube.json"
         if social_path.exists():
@@ -650,7 +693,9 @@ def main() -> None:
                     + "".join(f'<li>{esc(o)}</li>' for o in pl["outline"]) + '</ul></article>'
                     for pl in plans)
                 plan_section = f'<h2>{e["plan"]}</h2><p class="note">{e["plan_note"]}</p>' + plan_html
-            buzz_html = report_html + toon_html + novel_html + plan_section
+            deep_toon = deep_section(mentions + rss_mentions, report, lang)
+            deep_novel = deep_section(novel_mentions, report, lang)
+            buzz_html = report_html + deep_toon + toon_html + novel_html + deep_novel + plan_section
 
         # Main page: focused on today's post
         today_d, today_items = issues[0]
@@ -695,7 +740,7 @@ def main() -> None:
             f'<p class="note">{t["demo"]}</p>'
             f'<h2>{e["top_pick"]}</h2>{card(1, top, lang, tab_prefix)}'
             f'<h2>{e["ranking"]}</h2>{cards_for(today_items, tab_prefix)}'
-            + report_html + toon_html + plan_section + '</main>',
+            + report_html + deep_toon + toon_html + plan_section + '</main>',
             lang=lang, prefix=tab_prefix), encoding="utf-8")
         (base / "webnovel").mkdir(exist_ok=True)
         (base / "webnovel" / "index.html").write_text(page(
@@ -703,7 +748,7 @@ def main() -> None:
             f'<section class="hero"><p class="date">{e["todays_post"]} · {today_d.isoformat()}</p>'
             f'<h1>{e["nav_webnovel"]}</h1></section><main>'
             + (novel_html or f'<p class="note">{e["novel_note"]}</p>')
-            + report_html + plan_section + '</main>',
+            + deep_novel + report_html + plan_section + '</main>',
             lang=lang, prefix=tab_prefix), encoding="utf-8")
 
     (site / "issues" / f"{issue_date}.md").write_text(

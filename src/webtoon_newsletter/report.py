@@ -148,7 +148,7 @@ def build_report(mentions, lang="ko", fetch_articles=True):
         matched = [i for i in items if any(w in (i.get("title","") + " " + i.get("summary","")).lower() for w in words)]
         if matched:
             themes.append({"name": name, "count": len(matched),
-                           "titles": [i["title"] for i in matched[:3]]})
+                           "titles": [i["title"] for i in matched[:3]], "ids": [i.get("id") for i in matched]})
     themes.sort(key=lambda t: -t["count"])
     yt = sum(1 for i in items if i.get("platform") == "youtube")
     rss = sum(1 for i in items if i.get("platform") == "rss")

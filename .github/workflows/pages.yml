@@ -32,7 +32,7 @@ jobs:
         env:
           PYTHONPATH: src
         continue-on-error: true
-        run: python3 -m webtoon_newsletter collect-feeds --config config/feeds.json --max 10 --out data/social-rss.json
+        run: python3 -m webtoon_newsletter collect-feeds --config config/feeds.json --max 20 --out data/social-rss.json
       - name: Collect YouTube Shorts mentions (if secret is set)
         env:
           PYTHONPATH: src
@@ -41,9 +41,9 @@ jobs:
         run: |
           if [ -n "$YOUTUBE_API_KEY" ]; then
             python3 -m webtoon_newsletter collect --platform youtube \
-              --query "웹툰 추천" --max 15 --corroborate data/social-rss.json --out data/social-youtube.json
+              --query "웹툰 추천" --max 25 --corroborate data/social-rss.json --out data/social-youtube.json
             python3 -m webtoon_newsletter collect --platform youtube \
-              --query "웹소설 추천" --max 15 --corroborate data/social-rss.json --out data/social-youtube-novel.json
+              --query "웹소설 추천" --max 25 --corroborate data/social-rss.json --out data/social-youtube-novel.json
           else
             echo "YOUTUBE_API_KEY secret not set; skipping collection."
           fi
