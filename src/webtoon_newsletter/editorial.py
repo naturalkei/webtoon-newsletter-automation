@@ -73,3 +73,19 @@ def select_with_cooldown(ranked, history, issue_date, top_n=5, cooldown_days=30)
         cooling.sort(key=lambda pair: pair[0])
         selected += [item for _, item in cooling[: top_n - len(selected)]]
     return selected
+
+
+_UNCLEAR = {"", "unknown", "n/a", "none", "-", "미상", "알 수 없음", "불명"}
+
+
+def is_attributable(webtoon) -> bool:
+    """True only when author, publisher, and platform are all clearly named."""
+    for value in (webtoon.creator, webtoon.publisher, webtoon.platform):
+        if str(value or "").strip().lower() in _UNCLEAR:
+            return False
+    return True
+
+
+def attributable_only(webtoons):
+    """Drop works whose author, publisher, or platform is unclear."""
+    return [w for w in webtoons if is_attributable(w)]

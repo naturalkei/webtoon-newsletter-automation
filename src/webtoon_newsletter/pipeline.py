@@ -7,7 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .adapters import FileAdapter
-from .editorial import rank_webtoons, select_with_cooldown
+from .editorial import attributable_only, rank_webtoons, select_with_cooldown
 from .ingest import normalize_reviews, normalize_webtoons
 from .render import render_html, render_markdown
 
@@ -64,7 +64,7 @@ def run_pipeline(
     out_dir.mkdir(parents=True, exist_ok=True)
 
     adapter = FileAdapter(webtoons_path, reviews_path)
-    webtoons = normalize_webtoons(adapter.fetch_webtoons())
+    webtoons = attributable_only(normalize_webtoons(adapter.fetch_webtoons()))
     reviews = normalize_reviews(adapter.fetch_reviews())
     reviews_by_id: dict[str, list] = defaultdict(list)
     for review in reviews:

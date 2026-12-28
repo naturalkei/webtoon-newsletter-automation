@@ -43,6 +43,7 @@ def normalize_webtoons(records: list[dict]) -> list[Webtoon]:
             id=webtoon_id,
             title=title,
             creator=creator,
+            publisher=str(record.get("publisher") or "").strip(),
             platform=str(record.get("platform") or "").strip(),
             genre=str(record.get("genre") or "").strip(),
             rank=_int(record.get("rank")),
