@@ -215,7 +215,7 @@ def who_ko(item) -> str:
 
 EXT = {
     "en": {
-        "nav_today": "Today", "nav_archive": "Archive", "nav_program": "Program design",
+        "nav_today": "Today", "nav_webtoon": "Webtoon", "nav_webnovel": "Webnovel", "nav_archive": "Archive", "nav_program": "Program design",
         "todays_post": "Today's post", "top_pick": "Top pick today",
         "ranking": "Today's ranking", "browse_archive": "Browse the archive",
         "archive_intro": "Every daily issue, grouped by day, week, and month.",
@@ -232,7 +232,7 @@ EXT = {
         "how_read_body": "Each title answers five questions: the hook, why it is rising, what readers are saying, who should read it, and what to watch out for. Scores blend trend momentum (70%) with reader sentiment and review volume.",
     },
     "ko": {
-        "nav_today": "오늘", "nav_archive": "아카이브", "nav_program": "프로그램 설계",
+        "nav_today": "오늘", "nav_webtoon": "웹툰", "nav_webnovel": "웹소설", "nav_archive": "아카이브", "nav_program": "프로그램 설계",
         "todays_post": "오늘의 포스트", "top_pick": "오늘의 톱 픽",
         "ranking": "오늘의 랭킹", "browse_archive": "아카이브 탐색",
         "archive_intro": "데일리 이슈를 일자별·주차별·월간으로 묶어 탐색할 수 있습니다.",
@@ -591,7 +591,7 @@ def main() -> None:
             encoding="utf-8")
 
         # Community buzz (live YouTube mentions when collected)
-        buzz_html = ""
+        buzz_html = report_html = toon_html = novel_html = plan_section = ""
         mentions, rss_mentions = [], []
         social_path = ROOT / "data" / "social-youtube.json"
         if social_path.exists():
@@ -626,17 +626,17 @@ def main() -> None:
             threads = "".join(
                 f'<li><strong>{esc(t["name"])}</strong> ({t["count"]}) — {esc(" / ".join(t["titles"]))}</li>'
                 for t in report["themes"])
-            buzz_html = (f'<h2>{e["report"]}</h2><p class="note">{e["report_note"]}</p>'
+            report_html = (f'<h2>{e["report"]}</h2><p class="note">{e["report_note"]}</p>'
                          f'<p>{esc(report["overview"])}</p>'
                          + (f'<h3>{e["threads"]}</h3><ul class="list">{threads}</ul>' if threads else ""))
             if mentions:
-                buzz_html += (f'<h2>{e["buzz"]}</h2><p class="note">{e["buzz_note"]}</p>'
+                toon_html += (f'<h2>{e["buzz"]}</h2><p class="note">{e["buzz_note"]}</p>'
                               + buzz_cards(mentions, lang))
             if rss_mentions:
-                buzz_html += (f'<h2>{e["rss_buzz"]}</h2><p class="note">{e["rss_note"]}</p>'
+                toon_html += (f'<h2>{e["rss_buzz"]}</h2><p class="note">{e["rss_note"]}</p>'
                               + buzz_cards(rss_mentions, lang))
             if novel_mentions:
-                buzz_html += (f'<h2>{e["novel"]}</h2><p class="note">{e["novel_note"]}</p>'
+                novel_html += (f'<h2>{e["novel"]}</h2><p class="note">{e["novel_note"]}</p>'
                               + buzz_cards(novel_mentions, lang))
             plans = build_post_plan(report, lang=lang)
             if plans:
@@ -647,7 +647,8 @@ def main() -> None:
                     f'<p><strong>{e["outline_label"]}</strong></p><ul class="list">'
                     + "".join(f'<li>{esc(o)}</li>' for o in pl["outline"]) + '</ul></article>'
                     for pl in plans)
-                buzz_html += f'<h2>{e["plan"]}</h2><p class="note">{e["plan_note"]}</p>' + plan_html
+                plan_section = f'<h2>{e["plan"]}</h2><p class="note">{e["plan_note"]}</p>' + plan_html
+            buzz_html = report_html + toon_html + novel_html + plan_section
 
         # Main page: focused on today's post
         today_d, today_items = issues[0]
@@ -681,6 +682,27 @@ def main() -> None:
             lang=lang, prefix=prefix,
         )
         (base / "index.html").write_text(index, encoding="utf-8")
+
+        # Separate tabs: webtoon post and webnovel post, rebuilt daily
+        tab_prefix = prefix + "../"
+        (base / "webtoon").mkdir(exist_ok=True)
+        (base / "webtoon" / "index.html").write_text(page(
+            f'{e["nav_webtoon"]} · {title}',
+            f'<section class="hero"><p class="date">{e["todays_post"]} · {today_d.isoformat()}</p>'
+            f'<h1>{e["nav_webtoon"]}</h1></section><main>'
+            f'<p class="note">{t["demo"]}</p>'
+            f'<h2>{e["top_pick"]}</h2>{card(1, top, lang, tab_prefix)}'
+            f'<h2>{e["ranking"]}</h2>{cards_for(today_items, tab_prefix)}'
+            + report_html + toon_html + plan_section + '</main>',
+            lang=lang, prefix=tab_prefix), encoding="utf-8")
+        (base / "webnovel").mkdir(exist_ok=True)
+        (base / "webnovel" / "index.html").write_text(page(
+            f'{e["nav_webnovel"]} · {title}',
+            f'<section class="hero"><p class="date">{e["todays_post"]} · {today_d.isoformat()}</p>'
+            f'<h1>{e["nav_webnovel"]}</h1></section><main>'
+            + (novel_html or f'<p class="note">{e["novel_note"]}</p>')
+            + report_html + plan_section + '</main>',
+            lang=lang, prefix=tab_prefix), encoding="utf-8")
 
     (site / "issues" / f"{issue_date}.md").write_text(
         render_markdown(ranked, issue_date, title), encoding="utf-8"
