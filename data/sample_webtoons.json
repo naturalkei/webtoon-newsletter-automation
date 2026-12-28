@@ -16,7 +16,8 @@
    "summary": "A night baker sells pastries that let customers relive one kind memory.",
    "title": "The Moonlit Bakery",
    "url": "https://example.com/webtoons/moonlit-bakery",
-   "views": 1820000
+   "views": 1820000,
+   "publisher": "Sample Publisher"
   },
   {
    "comments": 22100,
@@ -33,7 +34,8 @@
    "summary": "Cadets train on a station where gravity changes with every exam.",
    "title": "Orbit Academy Zero",
    "url": "https://example.com/webtoons/orbit-academy",
-   "views": 2400000
+   "views": 2400000,
+   "publisher": "Sample Publisher"
   },
   {
    "comments": 15700,
@@ -50,7 +52,8 @@
    "summary": "Retired neighbors solve small-town mysteries between market trips.",
    "title": "Grandma Detective Club",
    "url": "https://example.com/webtoons/grandma-detective",
-   "views": 980000
+   "views": 980000,
+   "publisher": "Sample Publisher"
   },
   {
    "comments": 9800,
@@ -67,7 +70,8 @@
    "summary": "A calligrapher’s brush strokes become techniques in a fading sword school.",
    "title": "Paper Sword Chronicle",
    "url": "https://example.com/webtoons/paper-sword",
-   "views": 1510000
+   "views": 1510000,
+   "publisher": "Sample Publisher"
   },
   {
    "comments": 12300,
@@ -84,7 +88,8 @@
    "summary": "Coworkers trade umbrellas, lunches, and second chances during rainy season.",
    "title": "Seoul Rain Office",
    "url": "https://example.com/webtoons/seoul-rain-office",
-   "views": 760000
+   "views": 760000,
+   "publisher": "Sample Publisher"
   },
   {
    "comments": 14100,
@@ -101,7 +106,8 @@
    "summary": "An intern tries to survive performance reviews in a dark lord’s castle.",
    "title": "The Villain’s Intern",
    "url": "https://example.com/webtoons/villain-intern",
-   "views": 1120000
+   "views": 1120000,
+   "publisher": "Sample Publisher"
   },
   {
    "comments": 8600,
@@ -118,7 +124,8 @@
    "summary": "A late-night host receives calls from listeners who have not happened yet.",
    "title": "Deep Sea Radio",
    "url": "https://example.com/webtoons/deep-sea-radio",
-   "views": 690000
+   "views": 690000,
+   "publisher": "Sample Publisher"
   },
   {
    "comments": 10400,
@@ -135,7 +142,8 @@
    "summary": "A palm-sized dragon learns latte art and customer service.",
    "title": "Tiny Dragon Café",
    "url": "https://example.com/webtoons/tiny-dragon-cafe",
-   "views": 840000
+   "views": 840000,
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-garden",
@@ -154,7 +162,8 @@
    "previous_comments": 8864,
    "url": "https://example.com/webtoons/sample-clockwork-garden",
    "summary": "A fictional sample story set around a garden with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-library",
@@ -173,7 +182,8 @@
    "previous_comments": 3215,
    "url": "https://example.com/webtoons/sample-clockwork-library",
    "summary": "A fictional sample story set around a library with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-station",
@@ -192,7 +202,8 @@
    "previous_comments": 4668,
    "url": "https://example.com/webtoons/sample-clockwork-station",
    "summary": "A fictional sample story set around a station with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-bakery",
@@ -211,7 +222,8 @@
    "previous_comments": 1777,
    "url": "https://example.com/webtoons/sample-clockwork-bakery",
    "summary": "A fictional sample story set around a bakery with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-kingdom",
@@ -230,7 +242,8 @@
    "previous_comments": 1093,
    "url": "https://example.com/webtoons/sample-clockwork-kingdom",
    "summary": "A fictional sample story set around a kingdom with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-harbor",
@@ -249,7 +262,8 @@
    "previous_comments": 2209,
    "url": "https://example.com/webtoons/sample-clockwork-harbor",
    "summary": "A fictional sample story set around a harbor with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-school",
@@ -268,7 +282,8 @@
    "previous_comments": 3283,
    "url": "https://example.com/webtoons/sample-clockwork-school",
    "summary": "A fictional sample story set around a school with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-forest",
@@ -287,7 +302,8 @@
    "previous_comments": 4289,
    "url": "https://example.com/webtoons/sample-clockwork-forest",
    "summary": "A fictional sample story set around a forest with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-market",
@@ -306,7 +322,8 @@
    "previous_comments": 3568,
    "url": "https://example.com/webtoons/sample-clockwork-market",
    "summary": "A fictional sample story set around a market with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-theater",
@@ -325,7 +342,8 @@
    "previous_comments": 5027,
    "url": "https://example.com/webtoons/sample-clockwork-theater",
    "summary": "A fictional sample story set around a theater with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-observatory",
@@ -344,7 +362,8 @@
    "previous_comments": 1803,
    "url": "https://example.com/webtoons/sample-clockwork-observatory",
    "summary": "A fictional sample story set around a observatory with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-workshop",
@@ -363,7 +382,8 @@
    "previous_comments": 13527,
    "url": "https://example.com/webtoons/sample-clockwork-workshop",
    "summary": "A fictional sample story set around a workshop with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-island",
@@ -382,7 +402,8 @@
    "previous_comments": 10002,
    "url": "https://example.com/webtoons/sample-clockwork-island",
    "summary": "A fictional sample story set around a island with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-castle",
@@ -401,7 +422,8 @@
    "previous_comments": 8813,
    "url": "https://example.com/webtoons/sample-clockwork-castle",
    "summary": "A fictional sample story set around a castle with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-archive",
@@ -420,7 +442,8 @@
    "previous_comments": 4249,
    "url": "https://example.com/webtoons/sample-clockwork-archive",
    "summary": "A fictional sample story set around a archive with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-kitchen",
@@ -439,7 +462,8 @@
    "previous_comments": 4534,
    "url": "https://example.com/webtoons/sample-clockwork-kitchen",
    "summary": "A fictional sample story set around a kitchen with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-bridge",
@@ -458,7 +482,8 @@
    "previous_comments": 10985,
    "url": "https://example.com/webtoons/sample-clockwork-bridge",
    "summary": "A fictional sample story set around a bridge with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-tower",
@@ -477,7 +502,8 @@
    "previous_comments": 10648,
    "url": "https://example.com/webtoons/sample-clockwork-tower",
    "summary": "A fictional sample story set around a tower with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-village",
@@ -496,7 +522,8 @@
    "previous_comments": 1375,
    "url": "https://example.com/webtoons/sample-clockwork-village",
    "summary": "A fictional sample story set around a village with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-clockwork-circus",
@@ -515,7 +542,8 @@
    "previous_comments": 2627,
    "url": "https://example.com/webtoons/sample-clockwork-circus",
    "summary": "A fictional sample story set around a circus with a clockwork secret.",
-   "summary_ko": "태엽 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "태엽 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-garden",
@@ -534,7 +562,8 @@
    "previous_comments": 4309,
    "url": "https://example.com/webtoons/sample-paper-garden",
    "summary": "A fictional sample story set around a garden with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-library",
@@ -553,7 +582,8 @@
    "previous_comments": 1027,
    "url": "https://example.com/webtoons/sample-paper-library",
    "summary": "A fictional sample story set around a library with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-station",
@@ -572,7 +602,8 @@
    "previous_comments": 1265,
    "url": "https://example.com/webtoons/sample-paper-station",
    "summary": "A fictional sample story set around a station with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-bakery",
@@ -591,7 +622,8 @@
    "previous_comments": 11338,
    "url": "https://example.com/webtoons/sample-paper-bakery",
    "summary": "A fictional sample story set around a bakery with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-kingdom",
@@ -610,7 +642,8 @@
    "previous_comments": 14718,
    "url": "https://example.com/webtoons/sample-paper-kingdom",
    "summary": "A fictional sample story set around a kingdom with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-harbor",
@@ -629,7 +662,8 @@
    "previous_comments": 11000,
    "url": "https://example.com/webtoons/sample-paper-harbor",
    "summary": "A fictional sample story set around a harbor with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-school",
@@ -648,7 +682,8 @@
    "previous_comments": 5846,
    "url": "https://example.com/webtoons/sample-paper-school",
    "summary": "A fictional sample story set around a school with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-forest",
@@ -667,7 +702,8 @@
    "previous_comments": 3124,
    "url": "https://example.com/webtoons/sample-paper-forest",
    "summary": "A fictional sample story set around a forest with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-market",
@@ -686,7 +722,8 @@
    "previous_comments": 2917,
    "url": "https://example.com/webtoons/sample-paper-market",
    "summary": "A fictional sample story set around a market with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-theater",
@@ -705,7 +742,8 @@
    "previous_comments": 2039,
    "url": "https://example.com/webtoons/sample-paper-theater",
    "summary": "A fictional sample story set around a theater with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-observatory",
@@ -724,7 +762,8 @@
    "previous_comments": 4980,
    "url": "https://example.com/webtoons/sample-paper-observatory",
    "summary": "A fictional sample story set around a observatory with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-workshop",
@@ -743,7 +782,8 @@
    "previous_comments": 2508,
    "url": "https://example.com/webtoons/sample-paper-workshop",
    "summary": "A fictional sample story set around a workshop with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-island",
@@ -762,7 +802,8 @@
    "previous_comments": 3020,
    "url": "https://example.com/webtoons/sample-paper-island",
    "summary": "A fictional sample story set around a island with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-castle",
@@ -781,7 +822,8 @@
    "previous_comments": 12290,
    "url": "https://example.com/webtoons/sample-paper-castle",
    "summary": "A fictional sample story set around a castle with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-archive",
@@ -800,7 +842,8 @@
    "previous_comments": 3790,
    "url": "https://example.com/webtoons/sample-paper-archive",
    "summary": "A fictional sample story set around a archive with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-kitchen",
@@ -819,7 +862,8 @@
    "previous_comments": 7508,
    "url": "https://example.com/webtoons/sample-paper-kitchen",
    "summary": "A fictional sample story set around a kitchen with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-bridge",
@@ -838,7 +882,8 @@
    "previous_comments": 2195,
    "url": "https://example.com/webtoons/sample-paper-bridge",
    "summary": "A fictional sample story set around a bridge with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-tower",
@@ -857,7 +902,8 @@
    "previous_comments": 5840,
    "url": "https://example.com/webtoons/sample-paper-tower",
    "summary": "A fictional sample story set around a tower with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-village",
@@ -876,7 +922,8 @@
    "previous_comments": 4727,
    "url": "https://example.com/webtoons/sample-paper-village",
    "summary": "A fictional sample story set around a village with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-paper-circus",
@@ -895,7 +942,8 @@
    "previous_comments": 3034,
    "url": "https://example.com/webtoons/sample-paper-circus",
    "summary": "A fictional sample story set around a circus with a paper secret.",
-   "summary_ko": "종이 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "종이 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-garden",
@@ -914,7 +962,8 @@
    "previous_comments": 2600,
    "url": "https://example.com/webtoons/sample-velvet-garden",
    "summary": "A fictional sample story set around a garden with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-library",
@@ -933,7 +982,8 @@
    "previous_comments": 5539,
    "url": "https://example.com/webtoons/sample-velvet-library",
    "summary": "A fictional sample story set around a library with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-station",
@@ -952,7 +1002,8 @@
    "previous_comments": 6295,
    "url": "https://example.com/webtoons/sample-velvet-station",
    "summary": "A fictional sample story set around a station with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-bakery",
@@ -971,7 +1022,8 @@
    "previous_comments": 5505,
    "url": "https://example.com/webtoons/sample-velvet-bakery",
    "summary": "A fictional sample story set around a bakery with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-kingdom",
@@ -990,7 +1042,8 @@
    "previous_comments": 1212,
    "url": "https://example.com/webtoons/sample-velvet-kingdom",
    "summary": "A fictional sample story set around a kingdom with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-harbor",
@@ -1009,7 +1062,8 @@
    "previous_comments": 11555,
    "url": "https://example.com/webtoons/sample-velvet-harbor",
    "summary": "A fictional sample story set around a harbor with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-school",
@@ -1028,7 +1082,8 @@
    "previous_comments": 15534,
    "url": "https://example.com/webtoons/sample-velvet-school",
    "summary": "A fictional sample story set around a school with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-forest",
@@ -1047,7 +1102,8 @@
    "previous_comments": 1327,
    "url": "https://example.com/webtoons/sample-velvet-forest",
    "summary": "A fictional sample story set around a forest with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-market",
@@ -1066,7 +1122,8 @@
    "previous_comments": 10125,
    "url": "https://example.com/webtoons/sample-velvet-market",
    "summary": "A fictional sample story set around a market with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-theater",
@@ -1085,7 +1142,8 @@
    "previous_comments": 5335,
    "url": "https://example.com/webtoons/sample-velvet-theater",
    "summary": "A fictional sample story set around a theater with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-observatory",
@@ -1104,7 +1162,8 @@
    "previous_comments": 3901,
    "url": "https://example.com/webtoons/sample-velvet-observatory",
    "summary": "A fictional sample story set around a observatory with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-workshop",
@@ -1123,7 +1182,8 @@
    "previous_comments": 8512,
    "url": "https://example.com/webtoons/sample-velvet-workshop",
    "summary": "A fictional sample story set around a workshop with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-island",
@@ -1142,7 +1202,8 @@
    "previous_comments": 10232,
    "url": "https://example.com/webtoons/sample-velvet-island",
    "summary": "A fictional sample story set around a island with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-castle",
@@ -1161,7 +1222,8 @@
    "previous_comments": 1437,
    "url": "https://example.com/webtoons/sample-velvet-castle",
    "summary": "A fictional sample story set around a castle with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-archive",
@@ -1180,7 +1242,8 @@
    "previous_comments": 9384,
    "url": "https://example.com/webtoons/sample-velvet-archive",
    "summary": "A fictional sample story set around a archive with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-kitchen",
@@ -1199,7 +1262,8 @@
    "previous_comments": 5539,
    "url": "https://example.com/webtoons/sample-velvet-kitchen",
    "summary": "A fictional sample story set around a kitchen with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-bridge",
@@ -1218,7 +1282,8 @@
    "previous_comments": 17878,
    "url": "https://example.com/webtoons/sample-velvet-bridge",
    "summary": "A fictional sample story set around a bridge with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-tower",
@@ -1237,7 +1302,8 @@
    "previous_comments": 11166,
    "url": "https://example.com/webtoons/sample-velvet-tower",
    "summary": "A fictional sample story set around a tower with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-village",
@@ -1256,7 +1322,8 @@
    "previous_comments": 4275,
    "url": "https://example.com/webtoons/sample-velvet-village",
    "summary": "A fictional sample story set around a village with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-velvet-circus",
@@ -1275,7 +1342,8 @@
    "previous_comments": 2614,
    "url": "https://example.com/webtoons/sample-velvet-circus",
    "summary": "A fictional sample story set around a circus with a velvet secret.",
-   "summary_ko": "벨벳 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "벨벳 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-garden",
@@ -1294,7 +1362,8 @@
    "previous_comments": 9828,
    "url": "https://example.com/webtoons/sample-amber-garden",
    "summary": "A fictional sample story set around a garden with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-library",
@@ -1313,7 +1382,8 @@
    "previous_comments": 2011,
    "url": "https://example.com/webtoons/sample-amber-library",
    "summary": "A fictional sample story set around a library with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-station",
@@ -1332,7 +1402,8 @@
    "previous_comments": 2472,
    "url": "https://example.com/webtoons/sample-amber-station",
    "summary": "A fictional sample story set around a station with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-bakery",
@@ -1351,7 +1422,8 @@
    "previous_comments": 12536,
    "url": "https://example.com/webtoons/sample-amber-bakery",
    "summary": "A fictional sample story set around a bakery with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-kingdom",
@@ -1370,7 +1442,8 @@
    "previous_comments": 9670,
    "url": "https://example.com/webtoons/sample-amber-kingdom",
    "summary": "A fictional sample story set around a kingdom with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-harbor",
@@ -1389,7 +1462,8 @@
    "previous_comments": 4661,
    "url": "https://example.com/webtoons/sample-amber-harbor",
    "summary": "A fictional sample story set around a harbor with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-school",
@@ -1408,7 +1482,8 @@
    "previous_comments": 4494,
    "url": "https://example.com/webtoons/sample-amber-school",
    "summary": "A fictional sample story set around a school with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-forest",
@@ -1427,7 +1502,8 @@
    "previous_comments": 5140,
    "url": "https://example.com/webtoons/sample-amber-forest",
    "summary": "A fictional sample story set around a forest with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-market",
@@ -1446,7 +1522,8 @@
    "previous_comments": 5125,
    "url": "https://example.com/webtoons/sample-amber-market",
    "summary": "A fictional sample story set around a market with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-theater",
@@ -1465,7 +1542,8 @@
    "previous_comments": 8667,
    "url": "https://example.com/webtoons/sample-amber-theater",
    "summary": "A fictional sample story set around a theater with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-observatory",
@@ -1484,7 +1562,8 @@
    "previous_comments": 5395,
    "url": "https://example.com/webtoons/sample-amber-observatory",
    "summary": "A fictional sample story set around a observatory with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-workshop",
@@ -1503,7 +1582,8 @@
    "previous_comments": 4613,
    "url": "https://example.com/webtoons/sample-amber-workshop",
    "summary": "A fictional sample story set around a workshop with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-island",
@@ -1522,7 +1602,8 @@
    "previous_comments": 3088,
    "url": "https://example.com/webtoons/sample-amber-island",
    "summary": "A fictional sample story set around a island with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-castle",
@@ -1541,7 +1622,8 @@
    "previous_comments": 6628,
    "url": "https://example.com/webtoons/sample-amber-castle",
    "summary": "A fictional sample story set around a castle with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-archive",
@@ -1560,7 +1642,8 @@
    "previous_comments": 4801,
    "url": "https://example.com/webtoons/sample-amber-archive",
    "summary": "A fictional sample story set around a archive with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-kitchen",
@@ -1579,7 +1662,8 @@
    "previous_comments": 10842,
    "url": "https://example.com/webtoons/sample-amber-kitchen",
    "summary": "A fictional sample story set around a kitchen with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-bridge",
@@ -1598,7 +1682,8 @@
    "previous_comments": 2942,
    "url": "https://example.com/webtoons/sample-amber-bridge",
    "summary": "A fictional sample story set around a bridge with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-tower",
@@ -1617,7 +1702,8 @@
    "previous_comments": 13201,
    "url": "https://example.com/webtoons/sample-amber-tower",
    "summary": "A fictional sample story set around a tower with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-village",
@@ -1636,7 +1722,8 @@
    "previous_comments": 4379,
    "url": "https://example.com/webtoons/sample-amber-village",
    "summary": "A fictional sample story set around a village with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-amber-circus",
@@ -1655,7 +1742,8 @@
    "previous_comments": 14531,
    "url": "https://example.com/webtoons/sample-amber-circus",
    "summary": "A fictional sample story set around a circus with a amber secret.",
-   "summary_ko": "호박 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "호박 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-garden",
@@ -1674,7 +1762,8 @@
    "previous_comments": 1758,
    "url": "https://example.com/webtoons/sample-silent-garden",
    "summary": "A fictional sample story set around a garden with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-library",
@@ -1693,7 +1782,8 @@
    "previous_comments": 9513,
    "url": "https://example.com/webtoons/sample-silent-library",
    "summary": "A fictional sample story set around a library with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-station",
@@ -1712,7 +1802,8 @@
    "previous_comments": 4826,
    "url": "https://example.com/webtoons/sample-silent-station",
    "summary": "A fictional sample story set around a station with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-bakery",
@@ -1731,7 +1822,8 @@
    "previous_comments": 9081,
    "url": "https://example.com/webtoons/sample-silent-bakery",
    "summary": "A fictional sample story set around a bakery with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-kingdom",
@@ -1750,7 +1842,8 @@
    "previous_comments": 4619,
    "url": "https://example.com/webtoons/sample-silent-kingdom",
    "summary": "A fictional sample story set around a kingdom with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-harbor",
@@ -1769,7 +1862,8 @@
    "previous_comments": 16916,
    "url": "https://example.com/webtoons/sample-silent-harbor",
    "summary": "A fictional sample story set around a harbor with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-school",
@@ -1788,7 +1882,8 @@
    "previous_comments": 4509,
    "url": "https://example.com/webtoons/sample-silent-school",
    "summary": "A fictional sample story set around a school with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-forest",
@@ -1807,7 +1902,8 @@
    "previous_comments": 1452,
    "url": "https://example.com/webtoons/sample-silent-forest",
    "summary": "A fictional sample story set around a forest with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-market",
@@ -1826,7 +1922,8 @@
    "previous_comments": 10082,
    "url": "https://example.com/webtoons/sample-silent-market",
    "summary": "A fictional sample story set around a market with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-theater",
@@ -1845,7 +1942,8 @@
    "previous_comments": 4110,
    "url": "https://example.com/webtoons/sample-silent-theater",
    "summary": "A fictional sample story set around a theater with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-observatory",
@@ -1864,7 +1962,8 @@
    "previous_comments": 2799,
    "url": "https://example.com/webtoons/sample-silent-observatory",
    "summary": "A fictional sample story set around a observatory with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-workshop",
@@ -1883,7 +1982,8 @@
    "previous_comments": 6667,
    "url": "https://example.com/webtoons/sample-silent-workshop",
    "summary": "A fictional sample story set around a workshop with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-island",
@@ -1902,7 +2002,8 @@
    "previous_comments": 2586,
    "url": "https://example.com/webtoons/sample-silent-island",
    "summary": "A fictional sample story set around a island with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-castle",
@@ -1921,7 +2022,8 @@
    "previous_comments": 4252,
    "url": "https://example.com/webtoons/sample-silent-castle",
    "summary": "A fictional sample story set around a castle with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-archive",
@@ -1940,7 +2042,8 @@
    "previous_comments": 2352,
    "url": "https://example.com/webtoons/sample-silent-archive",
    "summary": "A fictional sample story set around a archive with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-kitchen",
@@ -1959,7 +2062,8 @@
    "previous_comments": 8877,
    "url": "https://example.com/webtoons/sample-silent-kitchen",
    "summary": "A fictional sample story set around a kitchen with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-bridge",
@@ -1978,7 +2082,8 @@
    "previous_comments": 3332,
    "url": "https://example.com/webtoons/sample-silent-bridge",
    "summary": "A fictional sample story set around a bridge with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-tower",
@@ -1997,7 +2102,8 @@
    "previous_comments": 13718,
    "url": "https://example.com/webtoons/sample-silent-tower",
    "summary": "A fictional sample story set around a tower with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-village",
@@ -2016,7 +2122,8 @@
    "previous_comments": 4730,
    "url": "https://example.com/webtoons/sample-silent-village",
    "summary": "A fictional sample story set around a village with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-silent-circus",
@@ -2035,7 +2142,8 @@
    "previous_comments": 4745,
    "url": "https://example.com/webtoons/sample-silent-circus",
    "summary": "A fictional sample story set around a circus with a silent secret.",
-   "summary_ko": "고요한 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "고요한 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-garden",
@@ -2054,7 +2162,8 @@
    "previous_comments": 7406,
    "url": "https://example.com/webtoons/sample-scarlet-garden",
    "summary": "A fictional sample story set around a garden with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-library",
@@ -2073,7 +2182,8 @@
    "previous_comments": 8183,
    "url": "https://example.com/webtoons/sample-scarlet-library",
    "summary": "A fictional sample story set around a library with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-station",
@@ -2092,7 +2202,8 @@
    "previous_comments": 3134,
    "url": "https://example.com/webtoons/sample-scarlet-station",
    "summary": "A fictional sample story set around a station with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-bakery",
@@ -2111,7 +2222,8 @@
    "previous_comments": 6461,
    "url": "https://example.com/webtoons/sample-scarlet-bakery",
    "summary": "A fictional sample story set around a bakery with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-kingdom",
@@ -2130,7 +2242,8 @@
    "previous_comments": 8759,
    "url": "https://example.com/webtoons/sample-scarlet-kingdom",
    "summary": "A fictional sample story set around a kingdom with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-harbor",
@@ -2149,7 +2262,8 @@
    "previous_comments": 1668,
    "url": "https://example.com/webtoons/sample-scarlet-harbor",
    "summary": "A fictional sample story set around a harbor with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-school",
@@ -2168,7 +2282,8 @@
    "previous_comments": 2868,
    "url": "https://example.com/webtoons/sample-scarlet-school",
    "summary": "A fictional sample story set around a school with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-forest",
@@ -2187,7 +2302,8 @@
    "previous_comments": 3840,
    "url": "https://example.com/webtoons/sample-scarlet-forest",
    "summary": "A fictional sample story set around a forest with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-market",
@@ -2206,7 +2322,8 @@
    "previous_comments": 2846,
    "url": "https://example.com/webtoons/sample-scarlet-market",
    "summary": "A fictional sample story set around a market with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-theater",
@@ -2225,7 +2342,8 @@
    "previous_comments": 17596,
    "url": "https://example.com/webtoons/sample-scarlet-theater",
    "summary": "A fictional sample story set around a theater with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-observatory",
@@ -2244,7 +2362,8 @@
    "previous_comments": 5451,
    "url": "https://example.com/webtoons/sample-scarlet-observatory",
    "summary": "A fictional sample story set around a observatory with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-workshop",
@@ -2263,7 +2382,8 @@
    "previous_comments": 3970,
    "url": "https://example.com/webtoons/sample-scarlet-workshop",
    "summary": "A fictional sample story set around a workshop with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-island",
@@ -2282,7 +2402,8 @@
    "previous_comments": 9894,
    "url": "https://example.com/webtoons/sample-scarlet-island",
    "summary": "A fictional sample story set around a island with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-castle",
@@ -2301,7 +2422,8 @@
    "previous_comments": 11576,
    "url": "https://example.com/webtoons/sample-scarlet-castle",
    "summary": "A fictional sample story set around a castle with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-archive",
@@ -2320,7 +2442,8 @@
    "previous_comments": 2145,
    "url": "https://example.com/webtoons/sample-scarlet-archive",
    "summary": "A fictional sample story set around a archive with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-kitchen",
@@ -2339,7 +2462,8 @@
    "previous_comments": 4639,
    "url": "https://example.com/webtoons/sample-scarlet-kitchen",
    "summary": "A fictional sample story set around a kitchen with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-bridge",
@@ -2358,7 +2482,8 @@
    "previous_comments": 7160,
    "url": "https://example.com/webtoons/sample-scarlet-bridge",
    "summary": "A fictional sample story set around a bridge with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-tower",
@@ -2377,7 +2502,8 @@
    "previous_comments": 10101,
    "url": "https://example.com/webtoons/sample-scarlet-tower",
    "summary": "A fictional sample story set around a tower with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-village",
@@ -2396,7 +2522,8 @@
    "previous_comments": 2632,
    "url": "https://example.com/webtoons/sample-scarlet-village",
    "summary": "A fictional sample story set around a village with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-scarlet-circus",
@@ -2415,7 +2542,8 @@
    "previous_comments": 5084,
    "url": "https://example.com/webtoons/sample-scarlet-circus",
    "summary": "A fictional sample story set around a circus with a scarlet secret.",
-   "summary_ko": "진홍 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "진홍 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-garden",
@@ -2434,7 +2562,8 @@
    "previous_comments": 5682,
    "url": "https://example.com/webtoons/sample-golden-garden",
    "summary": "A fictional sample story set around a garden with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-library",
@@ -2453,7 +2582,8 @@
    "previous_comments": 3908,
    "url": "https://example.com/webtoons/sample-golden-library",
    "summary": "A fictional sample story set around a library with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-station",
@@ -2472,7 +2602,8 @@
    "previous_comments": 1393,
    "url": "https://example.com/webtoons/sample-golden-station",
    "summary": "A fictional sample story set around a station with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-bakery",
@@ -2491,7 +2622,8 @@
    "previous_comments": 3874,
    "url": "https://example.com/webtoons/sample-golden-bakery",
    "summary": "A fictional sample story set around a bakery with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-kingdom",
@@ -2510,7 +2642,8 @@
    "previous_comments": 4877,
    "url": "https://example.com/webtoons/sample-golden-kingdom",
    "summary": "A fictional sample story set around a kingdom with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-harbor",
@@ -2529,7 +2662,8 @@
    "previous_comments": 932,
    "url": "https://example.com/webtoons/sample-golden-harbor",
    "summary": "A fictional sample story set around a harbor with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-school",
@@ -2548,7 +2682,8 @@
    "previous_comments": 11736,
    "url": "https://example.com/webtoons/sample-golden-school",
    "summary": "A fictional sample story set around a school with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-forest",
@@ -2567,7 +2702,8 @@
    "previous_comments": 2461,
    "url": "https://example.com/webtoons/sample-golden-forest",
    "summary": "A fictional sample story set around a forest with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-market",
@@ -2586,7 +2722,8 @@
    "previous_comments": 12053,
    "url": "https://example.com/webtoons/sample-golden-market",
    "summary": "A fictional sample story set around a market with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-theater",
@@ -2605,7 +2742,8 @@
    "previous_comments": 4405,
    "url": "https://example.com/webtoons/sample-golden-theater",
    "summary": "A fictional sample story set around a theater with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-observatory",
@@ -2624,7 +2762,8 @@
    "previous_comments": 8862,
    "url": "https://example.com/webtoons/sample-golden-observatory",
    "summary": "A fictional sample story set around a observatory with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-workshop",
@@ -2643,7 +2782,8 @@
    "previous_comments": 8852,
    "url": "https://example.com/webtoons/sample-golden-workshop",
    "summary": "A fictional sample story set around a workshop with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-island",
@@ -2662,7 +2802,8 @@
    "previous_comments": 11381,
    "url": "https://example.com/webtoons/sample-golden-island",
    "summary": "A fictional sample story set around a island with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 섬을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-castle",
@@ -2681,7 +2822,8 @@
    "previous_comments": 10125,
    "url": "https://example.com/webtoons/sample-golden-castle",
    "summary": "A fictional sample story set around a castle with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 성을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-archive",
@@ -2700,7 +2842,8 @@
    "previous_comments": 9401,
    "url": "https://example.com/webtoons/sample-golden-archive",
    "summary": "A fictional sample story set around a archive with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 기록실을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-kitchen",
@@ -2719,7 +2862,8 @@
    "previous_comments": 6931,
    "url": "https://example.com/webtoons/sample-golden-kitchen",
    "summary": "A fictional sample story set around a kitchen with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 부엌을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-bridge",
@@ -2738,7 +2882,8 @@
    "previous_comments": 6198,
    "url": "https://example.com/webtoons/sample-golden-bridge",
    "summary": "A fictional sample story set around a bridge with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 다리을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-tower",
@@ -2757,7 +2902,8 @@
    "previous_comments": 12266,
    "url": "https://example.com/webtoons/sample-golden-tower",
    "summary": "A fictional sample story set around a tower with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 탑을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-village",
@@ -2776,7 +2922,8 @@
    "previous_comments": 5294,
    "url": "https://example.com/webtoons/sample-golden-village",
    "summary": "A fictional sample story set around a village with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 마을을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-golden-circus",
@@ -2795,7 +2942,8 @@
    "previous_comments": 4642,
    "url": "https://example.com/webtoons/sample-golden-circus",
    "summary": "A fictional sample story set around a circus with a golden secret.",
-   "summary_ko": "황금 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "황금 비밀을 품은 서커스을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-hidden-garden",
@@ -2814,7 +2962,8 @@
    "previous_comments": 11884,
    "url": "https://example.com/webtoons/sample-hidden-garden",
    "summary": "A fictional sample story set around a garden with a hidden secret.",
-   "summary_ko": "숨겨진 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "숨겨진 비밀을 품은 정원을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-hidden-library",
@@ -2833,7 +2982,8 @@
    "previous_comments": 2139,
    "url": "https://example.com/webtoons/sample-hidden-library",
    "summary": "A fictional sample story set around a library with a hidden secret.",
-   "summary_ko": "숨겨진 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "숨겨진 비밀을 품은 도서관을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-hidden-station",
@@ -2852,7 +3002,8 @@
    "previous_comments": 6158,
    "url": "https://example.com/webtoons/sample-hidden-station",
    "summary": "A fictional sample story set around a station with a hidden secret.",
-   "summary_ko": "숨겨진 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "숨겨진 비밀을 품은 역을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-hidden-bakery",
@@ -2871,7 +3022,8 @@
    "previous_comments": 5132,
    "url": "https://example.com/webtoons/sample-hidden-bakery",
    "summary": "A fictional sample story set around a bakery with a hidden secret.",
-   "summary_ko": "숨겨진 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "숨겨진 비밀을 품은 빵집을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-hidden-kingdom",
@@ -2890,7 +3042,8 @@
    "previous_comments": 2628,
    "url": "https://example.com/webtoons/sample-hidden-kingdom",
    "summary": "A fictional sample story set around a kingdom with a hidden secret.",
-   "summary_ko": "숨겨진 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "숨겨진 비밀을 품은 왕국을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-hidden-harbor",
@@ -2909,7 +3062,8 @@
    "previous_comments": 5408,
    "url": "https://example.com/webtoons/sample-hidden-harbor",
    "summary": "A fictional sample story set around a harbor with a hidden secret.",
-   "summary_ko": "숨겨진 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "숨겨진 비밀을 품은 항구을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-hidden-school",
@@ -2928,7 +3082,8 @@
    "previous_comments": 1627,
    "url": "https://example.com/webtoons/sample-hidden-school",
    "summary": "A fictional sample story set around a school with a hidden secret.",
-   "summary_ko": "숨겨진 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "숨겨진 비밀을 품은 학교을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-hidden-forest",
@@ -2947,7 +3102,8 @@
    "previous_comments": 16130,
    "url": "https://example.com/webtoons/sample-hidden-forest",
    "summary": "A fictional sample story set around a forest with a hidden secret.",
-   "summary_ko": "숨겨진 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "숨겨진 비밀을 품은 숲을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-hidden-market",
@@ -2966,7 +3122,8 @@
    "previous_comments": 3162,
    "url": "https://example.com/webtoons/sample-hidden-market",
    "summary": "A fictional sample story set around a market with a hidden secret.",
-   "summary_ko": "숨겨진 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "숨겨진 비밀을 품은 시장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-hidden-theater",
@@ -2985,7 +3142,8 @@
    "previous_comments": 4401,
    "url": "https://example.com/webtoons/sample-hidden-theater",
    "summary": "A fictional sample story set around a theater with a hidden secret.",
-   "summary_ko": "숨겨진 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "숨겨진 비밀을 품은 극장을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-hidden-observatory",
@@ -3004,7 +3162,8 @@
    "previous_comments": 5379,
    "url": "https://example.com/webtoons/sample-hidden-observatory",
    "summary": "A fictional sample story set around a observatory with a hidden secret.",
-   "summary_ko": "숨겨진 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "숨겨진 비밀을 품은 천문대을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   },
   {
    "id": "sample-hidden-workshop",
@@ -3023,7 +3182,8 @@
    "previous_comments": 5866,
    "url": "https://example.com/webtoons/sample-hidden-workshop",
    "summary": "A fictional sample story set around a workshop with a hidden secret.",
-   "summary_ko": "숨겨진 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기."
+   "summary_ko": "숨겨진 비밀을 품은 공방을 배경으로 한 가상의 샘플 이야기.",
+   "publisher": "Sample Publisher"
   }
  ]
 }

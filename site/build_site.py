@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from webtoon_newsletter.adapters import FileAdapter  # noqa: E402
-from webtoon_newsletter.editorial import rank_webtoons, select_with_cooldown  # noqa: E402
+from webtoon_newsletter.editorial import attributable_only, rank_webtoons, select_with_cooldown  # noqa: E402
 from webtoon_newsletter.ingest import normalize_reviews, normalize_webtoons  # noqa: E402
 from webtoon_newsletter.pipeline import load_config, seoul_today  # noqa: E402
 from webtoon_newsletter.render import render_html, render_markdown  # noqa: E402
@@ -358,7 +358,7 @@ def card(index: int, item, lang: str = "en", prefix: str = "") -> str:
 <article class="card">
   <figure class="cover">{cover_img}<figcaption>{credit}</figcaption></figure>
   <h2><span class="rank">#{index}</span> {esc(display_title(w, lang))}</h2>
-  <p class="meta">{esc(GENRE_KO.get(w.genre, w.genre) if lang == "ko" else w.genre)} · {esc("샘플 플랫폼" if lang == "ko" and w.platform == "Sample Platform" else w.platform)} · {t["chart"]} #{esc(w.rank)}</p>
+  <p class="meta">{esc(GENRE_KO.get(w.genre, w.genre) if lang == "ko" else w.genre)} · {esc(w.creator)} · {esc("샘플 출판사" if lang == "ko" and w.publisher == "Sample Publisher" else w.publisher)} · {esc("샘플 플랫폼" if lang == "ko" and w.platform == "Sample Platform" else w.platform)} · {t["chart"]} #{esc(w.rank)}</p>
   <div class="scores">
     <span class="score">{t["editorial"]} <b>{item.editorial_score:.1f}</b>/100</span>
     <span class="score">{t["trend"]} <b>{item.trend_score:.1f}</b>/100</span>
@@ -405,7 +405,7 @@ def main() -> None:
     issue_date = sys.argv[1] if len(sys.argv) > 1 else seoul_today().isoformat()
     config = load_config(ROOT / "config.example.json")
     adapter = FileAdapter(ROOT / "data/sample_webtoons.json", ROOT / "data/sample_reviews.json")
-    webtoons = normalize_webtoons(adapter.fetch_webtoons())
+    webtoons = attributable_only(normalize_webtoons(adapter.fetch_webtoons()))
     reviews = normalize_reviews(adapter.fetch_reviews())
     by_id: dict[str, list] = defaultdict(list)
     for review in reviews:

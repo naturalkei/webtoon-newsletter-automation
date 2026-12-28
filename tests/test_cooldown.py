@@ -35,3 +35,14 @@ class CooldownTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AttributionGateTest(unittest.TestCase):
+    def test_unclear_author_publisher_or_platform_excluded(self):
+        from webtoon_newsletter.editorial import attributable_only
+
+        def w(creator="작가", publisher="출판사", platform="플랫폼"):
+            return SimpleNamespace(creator=creator, publisher=publisher, platform=platform)
+
+        pool = [w(), w(creator=""), w(publisher="미상"), w(platform="unknown"), w(creator="  ")]
+        self.assertEqual(len(attributable_only(pool)), 1)

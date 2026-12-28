@@ -8,6 +8,7 @@ class Webtoon:
     id: str
     title: str
     creator: str = ""
+    publisher: str = ""
     platform: str = ""
     genre: str = ""
     rank: int | None = None
