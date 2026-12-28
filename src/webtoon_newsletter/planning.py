@@ -1,11 +1,11 @@
 """Post planning from collected trend mentions (webtoon + webnovel)."""
 from __future__ import annotations
 
-NOVEL_WORDS = ("웹소설", "webnovel", "web novel", "소설", "연재", "회차", "작가님")
+NOVEL_WORDS = ("웹소설", "webnovel", "web novel")
 
 
 def is_webnovel_mention(mention: dict) -> bool:
-    text = f"{mention.get('title', '')} {mention.get('summary', '')} {mention.get('text', '')}".lower()
+    text = str(mention.get('title', '')).lower()
     return any(w in text for w in NOVEL_WORDS)
 
 
