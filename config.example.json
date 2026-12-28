@@ -10,7 +10,7 @@
   "language": "en",
   "newsletter_title": "Rising Webtoons Daily",
   "output_dir": "output",
-  "schedule": "daily 08:00 Asia/Seoul",
+  "schedule": "daily 06:30 Asia/Seoul (08:30 backup)",
   "top_n": 5,
   "mention_cooldown_days": 30,
   "mention_history_path": "data/mention-history.json"
