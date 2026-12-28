@@ -24,6 +24,7 @@ from webtoon_newsletter.editorial import attributable_only, rank_webtoons, selec
 from webtoon_newsletter.ingest import normalize_reviews, normalize_webtoons  # noqa: E402
 from webtoon_newsletter.pipeline import load_config, seoul_today  # noqa: E402
 from webtoon_newsletter.render import render_html, render_markdown  # noqa: E402
+from webtoon_newsletter.planning import build_post_plan, split_mentions  # noqa: E402
 from webtoon_newsletter.report import build_report  # noqa: E402
 
 REPO_URL = "https://github.com/naturalkei/webtoon-newsletter-automation"
@@ -226,7 +227,7 @@ EXT = {
         "buzz": "Community buzz · YouTube Shorts",
         "buzz_note": "Live mentions via the official YouTube Data API, filtered for spam, AI-automation and clickbait; ✓ = trust score.",
         "rss_buzz": "Community buzz · RSS headlines",
-        "rss_note": "Keyless RSS collection (Bing News webtoon search + configured feeds).", "source": "Source", "report": "Daily report", "report_note": "Collected videos and feeds are read and summarized; every summary links to its source.", "threads": "Key threads",
+        "rss_note": "Keyless RSS collection (Bing News webtoon/webnovel search + configured feeds).", "source": "Source", "novel": "Webnovel trend research", "novel_note": "Webnovel mentions collected and verified the same way (YouTube Shorts + RSS).", "plan": "Post plan for today", "plan_note": "Draft plans from today's dominant threads — proposals for a human editor, not auto-published.", "angle_label": "Angle", "audience_label": "Reader", "outline_label": "Outline", "report": "Daily report", "report_note": "Collected videos and feeds are read and summarized; every summary links to its source.", "threads": "Key threads",
         "how_read": "How to read this briefing",
         "how_read_body": "Each title answers five questions: the hook, why it is rising, what readers are saying, who should read it, and what to watch out for. Scores blend trend momentum (70%) with reader sentiment and review volume.",
     },
@@ -243,7 +244,7 @@ EXT = {
         "buzz": "커뮤니티 버즈 · 유튜브 쇼츠",
         "buzz_note": "공식 YouTube Data API 실시간 멘션을 스팸·AI 자동화·낚시성 기준으로 걸렀습니다. ✓ = 신뢰 점수.",
         "rss_buzz": "커뮤니티 버즈 · RSS 헤드라인",
-        "rss_note": "키 없이 수집하는 RSS입니다 (Bing 뉴스 웹툰 검색 + 설정한 피드).", "source": "출처", "report": "오늘의 리포트", "report_note": "수집한 영상과 피드를 읽고 요약한 리포트입니다. 각 요약은 출처로 연결됩니다.", "threads": "주요 흐름",
+        "rss_note": "키 없이 수집하는 RSS입니다 (Bing 뉴스 웹툰·웹소설 검색 + 설정한 피드).", "source": "출처", "novel": "웹소설 트렌드 리서치", "novel_note": "웹툰과 같은 방식으로 수집·검증한 웹소설 멘션입니다 (유튜브 쇼츠 + RSS).", "plan": "오늘의 포스트 기획", "plan_note": "오늘의 주요 흐름에서 뽑은 기획안입니다. 자동 게시가 아닌 편집자 검토용 제안입니다.", "angle_label": "앵글", "audience_label": "독자", "outline_label": "구성", "report": "오늘의 리포트", "report_note": "수집한 영상과 피드를 읽고 요약한 리포트입니다. 각 요약은 출처로 연결됩니다.", "threads": "주요 흐름",
         "how_read": "이 브리핑 읽는 법",
         "how_read_body": "작품마다 다섯 가지에 답합니다: 훅, 왜 뜨는지, 독자 반응, 추천 대상, 주의점. 점수는 트렌드 모멘텀(70%)에 독자 감성과 리뷰량을 더해 계산합니다.",
     },
@@ -599,17 +600,29 @@ def main() -> None:
                             if m.get("verification", {}).get("verdict", "likely_ok") in ("verified", "likely_ok")][:5]
             except (ValueError, OSError):
                 mentions = []
+        novel_path = ROOT / "data" / "social-youtube-novel.json"
+        novel_mentions = []
+        if novel_path.exists():
+            try:
+                novel_mentions = [m for m in json.loads(novel_path.read_text(encoding="utf-8")).get("mentions", [])
+                                  if m.get("verification", {}).get("verdict", "likely_ok") in ("verified", "likely_ok")][:5]
+            except (ValueError, OSError):
+                novel_mentions = []
         rss_path = ROOT / "data" / "social-rss.json"
         if rss_path.exists():
             try:
-                rss_mentions = json.loads(rss_path.read_text(encoding="utf-8")).get("mentions", [])[:8]
+                rss_mentions = json.loads(rss_path.read_text(encoding="utf-8")).get("mentions", [])[:12]
             except (ValueError, OSError):
                 rss_mentions = []
-        if mentions or rss_mentions:
-            report = build_report(mentions + rss_mentions, lang=lang)
+        if mentions or rss_mentions or novel_mentions:
+            _, rss_novel = split_mentions(rss_mentions)
+            rss_mentions = [m for m in rss_mentions if m not in rss_novel][:8]
+            novel_mentions = (novel_mentions + rss_novel)[:8]
+            report = build_report(mentions + rss_mentions + novel_mentions, lang=lang)
             by_id = {i.get("id"): i for i in report["items"]}
             mentions = [by_id.get(m.get("id"), m) for m in mentions]
             rss_mentions = [by_id.get(m.get("id"), m) for m in rss_mentions]
+            novel_mentions = [by_id.get(m.get("id"), m) for m in novel_mentions]
             threads = "".join(
                 f'<li><strong>{esc(t["name"])}</strong> ({t["count"]}) — {esc(" / ".join(t["titles"]))}</li>'
                 for t in report["themes"])
@@ -622,6 +635,19 @@ def main() -> None:
             if rss_mentions:
                 buzz_html += (f'<h2>{e["rss_buzz"]}</h2><p class="note">{e["rss_note"]}</p>'
                               + buzz_cards(rss_mentions, lang))
+            if novel_mentions:
+                buzz_html += (f'<h2>{e["novel"]}</h2><p class="note">{e["novel_note"]}</p>'
+                              + buzz_cards(novel_mentions, lang))
+            plans = build_post_plan(report, lang=lang)
+            if plans:
+                plan_html = "".join(
+                    f'<article class="card"><h3>{esc(pl["title"])}</h3>'
+                    f'<p><strong>{e["angle_label"]}</strong> · {esc(pl["angle"])}</p>'
+                    f'<p><strong>{e["audience_label"]}</strong> · {esc(pl["audience"])}</p>'
+                    f'<p><strong>{e["outline_label"]}</strong></p><ul class="list">'
+                    + "".join(f'<li>{esc(o)}</li>' for o in pl["outline"]) + '</ul></article>'
+                    for pl in plans)
+                buzz_html += f'<h2>{e["plan"]}</h2><p class="note">{e["plan_note"]}</p>' + plan_html
 
         # Main page: focused on today's post
         today_d, today_items = issues[0]
