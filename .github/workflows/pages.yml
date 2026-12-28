@@ -5,7 +5,8 @@ on:
     branches: [main]
   schedule:
     # Daily 08:00 Asia/Seoul (23:00 UTC previous day): rebuild with a fresh issue date.
-    - cron: "0 23 * * *"
+    - cron: "30 21 * * *"  # 06:30 Asia/Seoul
+    - cron: "30 23 * * *"  # 08:30 Asia/Seoul backup
   workflow_dispatch:
 
 permissions:

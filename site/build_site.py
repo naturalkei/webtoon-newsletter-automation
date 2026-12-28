@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from webtoon_newsletter.adapters import FileAdapter  # noqa: E402
 from webtoon_newsletter.editorial import rank_webtoons  # noqa: E402
 from webtoon_newsletter.ingest import normalize_reviews, normalize_webtoons  # noqa: E402
-from webtoon_newsletter.pipeline import load_config  # noqa: E402
+from webtoon_newsletter.pipeline import load_config, seoul_today  # noqa: E402
 from webtoon_newsletter.render import render_html, render_markdown  # noqa: E402
 from webtoon_newsletter.report import build_report  # noqa: E402
 
@@ -402,7 +402,7 @@ def page(title: str, body: str, lang: str = "en", prefix: str = "") -> str:
 
 
 def main() -> None:
-    issue_date = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
+    issue_date = sys.argv[1] if len(sys.argv) > 1 else seoul_today().isoformat()
     config = load_config(ROOT / "config.example.json")
     adapter = FileAdapter(ROOT / "data/sample_webtoons.json", ROOT / "data/sample_reviews.json")
     webtoons = normalize_webtoons(adapter.fetch_webtoons())

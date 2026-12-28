@@ -2,13 +2,30 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from datetime import date as date_type
+from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from .adapters import FileAdapter
 from .editorial import rank_webtoons
 from .ingest import normalize_reviews, normalize_webtoons
 from .render import render_html, render_markdown
+
+SEOUL_TZ = ZoneInfo("Asia/Seoul")
+
+
+def seoul_today(now: datetime | None = None):
+    """Return today's date in Asia/Seoul, regardless of the runner timezone.
+
+    GitHub Actions runners use UTC and the daily schedule fires at 23:00 UTC
+    (08:00 KST the next day), so a naive date.today() labels every issue
+    with the previous day.
+    """
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    return current.astimezone(SEOUL_TZ).date()
+
 
 DEFAULT_CONFIG = {
     "newsletter_title": "Rising Webtoons Daily",
@@ -42,7 +59,7 @@ def run_pipeline(
     output_dir: str | Path | None = None,
 ) -> dict:
     config = load_config(config_path)
-    issue_date = issue_date or date_type.today().isoformat()
+    issue_date = issue_date or seoul_today().isoformat()
     out_dir = Path(output_dir or config.get("output_dir") or "output")
     out_dir.mkdir(parents=True, exist_ok=True)
 
