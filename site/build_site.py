@@ -382,6 +382,8 @@ def page(title: str, body: str, lang: str = "en", prefix: str = "") -> str:
     switcher = (
         f'<nav class="topnav"><a class="brand" href="{base}index.html">Rising Webtoons Daily</a>'
         f'<a href="{base}index.html">{e["nav_today"]}</a>'
+        f'<a href="{base}webtoon/index.html">{e["nav_webtoon"]}</a>'
+        f'<a href="{base}webnovel/index.html">{e["nav_webnovel"]}</a>'
         f'<a href="{base}archive/index.html">{e["nav_archive"]}</a>'
         f'<a href="{base}program/index.html">{e["nav_program"]}</a>'
         f'<span class="lang"><a href="{prefix}index.html"'
