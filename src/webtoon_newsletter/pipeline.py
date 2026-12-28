@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .adapters import FileAdapter
-from .editorial import rank_webtoons
+from .editorial import rank_webtoons, select_with_cooldown
 from .ingest import normalize_reviews, normalize_webtoons
 from .render import render_html, render_markdown
 
@@ -70,7 +70,22 @@ def run_pipeline(
     for review in reviews:
         reviews_by_id[review.webtoon_id].append(review)
 
-    ranked = rank_webtoons(webtoons, reviews_by_id)[: int(config.get("top_n", 5))]
+    history_path = Path(config.get("mention_history_path") or "data/mention-history.json")
+    history = {}
+    if history_path.exists():
+        try:
+            history = json.loads(history_path.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            history = {}
+    ranked = select_with_cooldown(
+        rank_webtoons(webtoons, reviews_by_id), history,
+        date.fromisoformat(issue_date), int(config.get("top_n", 5)),
+        int(config.get("mention_cooldown_days", 30)),
+    )
+    for item in ranked:
+        history[item.webtoon.id] = issue_date
+    history_path.parent.mkdir(parents=True, exist_ok=True)
+    history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
     title = str(config.get("newsletter_title") or DEFAULT_CONFIG["newsletter_title"])
 
     markdown = render_markdown(ranked, issue_date, title)

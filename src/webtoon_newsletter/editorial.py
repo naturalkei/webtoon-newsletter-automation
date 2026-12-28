@@ -45,3 +45,31 @@ def rank_webtoons(webtoons: list[Webtoon], reviews_by_id: dict[str, list]) -> li
             )
         )
     return sorted(scored, key=lambda s: s.editorial_score, reverse=True)
+
+
+def select_with_cooldown(ranked, history, issue_date, top_n=5, cooldown_days=30):
+    """Pick top_n titles not featured within the previous cooldown_days.
+
+    history maps webtoon id -> last featured date (date or ISO string).
+    Titles featured in the window are skipped and replaced by the next
+    ranked titles. If the pool is too small to fill the issue without a
+    repeat, the least recently featured titles fill the remaining slots
+    (oldest mention first) so the issue is never empty.
+    """
+    from datetime import date as _date
+
+    def as_date(value):
+        return value if isinstance(value, _date) else _date.fromisoformat(str(value))
+
+    fresh, cooling = [], []
+    for item in ranked:
+        last = history.get(item.webtoon.id)
+        if last is None or (issue_date - as_date(last)).days > cooldown_days:
+            fresh.append(item)
+        else:
+            cooling.append((as_date(last), item))
+    selected = fresh[:top_n]
+    if len(selected) < top_n:
+        cooling.sort(key=lambda pair: pair[0])
+        selected += [item for _, item in cooling[: top_n - len(selected)]]
+    return selected

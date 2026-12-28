@@ -20,6 +20,8 @@ class Webtoon:
     previous_comments: float | None = None
     url: str = ""
     summary: str = ""
+    title_ko: str = ""
+    summary_ko: str = ""
 
 
 @dataclass

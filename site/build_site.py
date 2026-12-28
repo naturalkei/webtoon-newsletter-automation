@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from webtoon_newsletter.adapters import FileAdapter  # noqa: E402
-from webtoon_newsletter.editorial import rank_webtoons  # noqa: E402
+from webtoon_newsletter.editorial import rank_webtoons, select_with_cooldown  # noqa: E402
 from webtoon_newsletter.ingest import normalize_reviews, normalize_webtoons  # noqa: E402
 from webtoon_newsletter.pipeline import load_config, seoul_today  # noqa: E402
 from webtoon_newsletter.render import render_html, render_markdown  # noqa: E402
@@ -172,13 +172,13 @@ KEYWORD_KO = {
 
 def display_title(webtoon, lang: str) -> str:
     if lang == "ko":
-        return TITLE_KO.get(webtoon.id, webtoon.title)
+        return TITLE_KO.get(webtoon.id, webtoon.title_ko or webtoon.title)
     return webtoon.title
 
 
 def display_summary(webtoon, lang: str) -> str:
     if lang == "ko":
-        return SUMMARY_KO.get(webtoon.id, webtoon.summary)
+        return SUMMARY_KO.get(webtoon.id, webtoon.summary_ko or webtoon.summary)
     return webtoon.summary
 
 
@@ -410,7 +410,7 @@ def main() -> None:
     by_id: dict[str, list] = defaultdict(list)
     for review in reviews:
         by_id[review.webtoon_id].append(review)
-    ranked = rank_webtoons(webtoons, by_id)[: int(config.get("top_n", 5))]
+    ranked_all = rank_webtoons(webtoons, by_id)
     title = str(config.get("newsletter_title") or "Rising Webtoons Daily")
 
     site = ROOT / "_site"
@@ -449,7 +449,7 @@ def main() -> None:
     # --- Archive: today + previous 13 days (deterministic sample variation) ---
     def ranked_for(days_ago: int):
         if days_ago == 0:
-            return ranked
+            return ranked_all
         varied = []
         for w in webtoons:
             v = deepcopy(w)
@@ -464,13 +464,27 @@ def main() -> None:
             if v.previous_rank:
                 v.previous_rank = max(1, v.previous_rank + ((seed + days_ago * 3) % 5) - 2)
             varied.append(v)
-        return rank_webtoons(varied, by_id)[: int(config.get("top_n", 5))]
+        return rank_webtoons(varied, by_id)
 
     end_date = date.fromisoformat(issue_date)
+    # 30-day mention cooldown: simulate the previous 44 days in order so a
+    # title featured on any earlier day is replaced by another title for a
+    # month. Deterministic, so every rebuild agrees on the history.
+    history: dict[str, str] = {}
+    selected_by_date = {}
+    for days_ago in range(44, -1, -1):
+        d = end_date - timedelta(days=days_ago)
+        picked = select_with_cooldown(
+            ranked_for(days_ago), history, d,
+            int(config.get("top_n", 5)), int(config.get("mention_cooldown_days", 30)))
+        selected_by_date[d] = picked
+        for item in picked:
+            history[item.webtoon.id] = d.isoformat()
+    ranked = selected_by_date[end_date]
     issues = []
     for days_ago in range(14):
         d = end_date - timedelta(days=days_ago)
-        issues.append((d, ranked_for(days_ago)))
+        issues.append((d, selected_by_date[d]))
     issues.sort(key=lambda x: x[0], reverse=True)
 
     def week_key(d):
