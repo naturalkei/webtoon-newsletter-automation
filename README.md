@@ -92,7 +92,7 @@ The automation result is published as a website:
 `site/build_site.py` runs the same pipeline and renders a static site
 (landing page, today's ranked briefing, dated issue pages, workflow GIF)
 into `_site/`. `.github/workflows/pages.yml` rebuilds and deploys it to
-GitHub Pages automatically on every push to `main` and daily at 08:00
+GitHub Pages automatically on every push to `main` and daily at 06:30 KST (08:30 backup)
 Asia/Seoul. Build it locally with:
 
 ```bash
