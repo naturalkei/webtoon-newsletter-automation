@@ -487,7 +487,9 @@ def main() -> None:
                      f'<th>{L["share"]}</th></tr>{genres}</table>')
         if signals:
             html += (f'<h3>{L["signal"]}</h3><table><tr><th>{L["name"]}</th><th>{L["count"]}</th>'
-                     f'<th>{L["strength"]}</th><th>{L["trust"]}</th><th>{L["impl"]}</th></tr>{signals}</table>')
+                     f'<th>{L["strength"]}</th><th>{L["trust"]}</th><th>{L["impl"]}</th></tr>{signals}</table>'
+                     + ('<p class="note">한 항목이 여러 흐름에 동시에 속할 수 있어 비중 합계는 100%를 넘을 수 있습니다.</p>' if ko
+                        else '<p class="note">One item can belong to several themes, so shares can sum above 100%.</p>'))
         html += f'<h3>{L["watch"]}</h3><ul class="list">{watch}</ul>'
         html += f'<h3>{L["risk"]}</h3><ul class="list">{risks}</ul>'
         return html
@@ -636,7 +638,7 @@ def main() -> None:
             encoding="utf-8")
 
         # Community buzz (live YouTube mentions when collected)
-        buzz_html = report_html = toon_html = novel_html = plan_section = deep_toon = deep_novel = ""
+        buzz_html = report_html = report_toon_html = report_novel_html = toon_html = novel_html = plan_section = plan_toon = plan_novel = deep_toon = deep_novel = ""
         mentions, rss_mentions = [], []
         social_path = ROOT / "data" / "social-youtube.json"
         if social_path.exists():
@@ -663,17 +665,30 @@ def main() -> None:
             _, rss_novel = split_mentions(rss_mentions)
             rss_mentions = [m for m in rss_mentions if m not in rss_novel][:8]
             novel_mentions = (novel_mentions + rss_novel)[:8]
+            # Each tab gets a report built from its own collection only;
+            # reusing the combined report made the webnovel tab quote
+            # webtoon counts (and vice versa).
+            report_toon = build_report(mentions + rss_mentions, lang=lang)
+            report_novel = build_report(novel_mentions, lang=lang) if novel_mentions else None
             report = build_report(mentions + rss_mentions + novel_mentions, lang=lang)
             by_id = {i.get("id"): i for i in report["items"]}
             mentions = [by_id.get(m.get("id"), m) for m in mentions]
             rss_mentions = [by_id.get(m.get("id"), m) for m in rss_mentions]
             novel_mentions = [by_id.get(m.get("id"), m) for m in novel_mentions]
-            threads = "".join(
-                f'<li><strong>{esc(t["name"])}</strong> ({t["count"]}) — {esc(" / ".join(t["titles"]))}</li>'
-                for t in report["themes"])
-            report_html = (f'<h2>{e["report"]}</h2><p class="note">{e["report_note"]}</p>'
-                         f'<p>{esc(report["overview"])}</p>'
-                         + (f'<h3>{e["threads"]}</h3><ul class="list">{threads}</ul>' if threads else ""))
+
+            def report_section(rep):
+                if not rep or not rep["items"]:
+                    return ""
+                threads = "".join(
+                    f'<li><strong>{esc(t["name"])}</strong> ({t["count"]}) — {esc(" / ".join(t["titles"]))}</li>'
+                    for t in rep["themes"])
+                return (f'<h2>{e["report"]}</h2><p class="note">{e["report_note"]}</p>'
+                        f'<p>{esc(rep["overview"])}</p>'
+                        + (f'<h3>{e["threads"]}</h3><ul class="list">{threads}</ul>' if threads else ""))
+
+            report_html = report_section(report)
+            report_toon_html = report_section(report_toon)
+            report_novel_html = report_section(report_novel)
             if mentions:
                 toon_html += (f'<h2>{e["buzz"]}</h2><p class="note">{e["buzz_note"]}</p>'
                               + buzz_cards(mentions, lang))
@@ -683,8 +698,10 @@ def main() -> None:
             if novel_mentions:
                 novel_html += (f'<h2>{e["novel"]}</h2><p class="note">{e["novel_note"]}</p>'
                               + buzz_cards(novel_mentions, lang))
-            plans = build_post_plan(report, lang=lang)
-            if plans:
+            def plan_for(rep):
+                plans = build_post_plan(rep, lang=lang) if rep else []
+                if not plans:
+                    return ""
                 plan_html = "".join(
                     f'<article class="card"><h3>{esc(pl["title"])}</h3>'
                     f'<p><strong>{e["angle_label"]}</strong> · {esc(pl["angle"])}</p>'
@@ -692,9 +709,13 @@ def main() -> None:
                     f'<p><strong>{e["outline_label"]}</strong></p><ul class="list">'
                     + "".join(f'<li>{esc(o)}</li>' for o in pl["outline"]) + '</ul></article>'
                     for pl in plans)
-                plan_section = f'<h2>{e["plan"]}</h2><p class="note">{e["plan_note"]}</p>' + plan_html
-            deep_toon = deep_section(mentions + rss_mentions, report, lang)
-            deep_novel = deep_section(novel_mentions, report, lang)
+                return f'<h2>{e["plan"]}</h2><p class="note">{e["plan_note"]}</p>' + plan_html
+
+            plan_section = plan_for(report)
+            plan_toon = plan_for(report_toon)
+            plan_novel = plan_for(report_novel)
+            deep_toon = deep_section(mentions + rss_mentions, report_toon, lang)
+            deep_novel = deep_section(novel_mentions, report_novel, lang)
             buzz_html = report_html + deep_toon + toon_html + novel_html + deep_novel + plan_section
 
         # Main page: focused on today's post
@@ -740,7 +761,7 @@ def main() -> None:
             f'<p class="note">{t["demo"]}</p>'
             f'<h2>{e["top_pick"]}</h2>{card(1, top, lang, tab_prefix)}'
             f'<h2>{e["ranking"]}</h2>{cards_for(today_items, tab_prefix)}'
-            + report_html + deep_toon + toon_html + plan_section + '</main>',
+            + report_toon_html + deep_toon + toon_html + plan_toon + '</main>',
             lang=lang, prefix=tab_prefix), encoding="utf-8")
         (base / "webnovel").mkdir(exist_ok=True)
         (base / "webnovel" / "index.html").write_text(page(
@@ -748,7 +769,7 @@ def main() -> None:
             f'<section class="hero"><p class="date">{e["todays_post"]} · {today_d.isoformat()}</p>'
             f'<h1>{e["nav_webnovel"]}</h1></section><main>'
             + (novel_html or f'<p class="note">{e["novel_note"]}</p>')
-            + deep_novel + report_html + plan_section + '</main>',
+            + deep_novel + report_novel_html + plan_novel + '</main>',
             lang=lang, prefix=tab_prefix), encoding="utf-8")
 
     (site / "issues" / f"{issue_date}.md").write_text(

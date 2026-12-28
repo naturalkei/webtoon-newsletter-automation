@@ -19,6 +19,19 @@ class AnalysisTest(unittest.TestCase):
         self.assertTrue(result["brief"])
         self.assertTrue(result["watchlist"])
 
+    def test_theme_counts_stay_within_tab_and_brief_picks_strongest(self):
+        items = [{"id": "1", "title": "네이버웹툰 추천", "platform": "youtube",
+                  "author": "A", "verification": {"trust_score": 90}},
+                 {"id": "1", "title": "네이버웹툰 추천", "platform": "youtube",
+                  "author": "A", "verification": {"trust_score": 90}}]
+        themes = [{"name": "작품 추천·순위", "count": 9, "ids": ["1", "x", "y"]},
+                  {"name": "AI 기술", "count": 5, "ids": ["z"]}]
+        result = analyze(items, themes)
+        self.assertEqual(result["total"], 1)
+        self.assertEqual([(t["name"], t["count"]) for t in result["theme_signals"]],
+                         [("작품 추천·순위", 1)])
+        self.assertIn("작품 추천·순위", result["brief"][0])
+
     def test_evidence_grade(self):
         strong = {"platform": "rss", "summary": "x" * 400,
                   "verification": {"trust_score": 90}}

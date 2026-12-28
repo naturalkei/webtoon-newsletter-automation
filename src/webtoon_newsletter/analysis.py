@@ -68,6 +68,15 @@ def evidence_grade(item, corroborated: bool) -> str:
 
 
 def analyze(items, themes, lang="ko"):
+    # Dedupe by id/url/title so the same item collected via two queries
+    # cannot inflate every share on the page.
+    seen, unique = set(), []
+    for i in items:
+        key = i.get("id") or i.get("url") or i.get("title", "")
+        if key and key in seen:
+            continue
+        seen.add(key); unique.append(i)
+    items = unique
     total = len(items) or 1
     sources = Counter(i.get("image_credit") or i.get("author", "") for i in items)
     platforms = Counter(i.get("platform", "") for i in items)
@@ -92,7 +101,9 @@ def analyze(items, themes, lang="ko"):
         ids = set(theme.get("ids") or [])
         matched = [i for i in items if i.get("id") in ids] if ids else \
             [i for i in items if i.get("title") in theme.get("titles", [])]
-        count = len(matched) if matched else min(theme["count"], len(items))
+        if not matched:
+            continue  # theme belongs to another tab's collection
+        count = len(matched)
         uniq_sources = len({i.get("image_credit") or i.get("author", "") for i in matched})
         avg_trust = round(sum(_trust(i) for i in matched) / len(matched), 1) if matched else 0
         strength = round(min(100, count / total * 160 + uniq_sources * 6
@@ -117,6 +128,7 @@ def analyze(items, themes, lang="ko"):
     grades = Counter(evidence_grade(i, i.get("title", "") in corroborated_titles)
                      for i in items)
 
+    theme_signals.sort(key=lambda t: -t["strength"])
     brief = []
     if theme_signals:
         top = theme_signals[0]
