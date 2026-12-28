@@ -55,6 +55,8 @@ def normalize_webtoons(records: list[dict]) -> list[Webtoon]:
             previous_comments=_num(record.get("previous_comments")),
             url=str(record.get("url") or "").strip(),
             summary=str(record.get("summary") or "").strip(),
+            title_ko=str(record.get("title_ko") or "").strip(),
+            summary_ko=str(record.get("summary_ko") or "").strip(),
         )
         key = item.id or _slug(f"{item.title}-{item.creator}")
         existing = by_key.get(key)
