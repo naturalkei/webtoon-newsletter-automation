@@ -716,7 +716,14 @@ def main() -> None:
             plan_novel = plan_for(report_novel)
             deep_toon = deep_section(mentions + rss_mentions, report_toon, lang)
             deep_novel = deep_section(novel_mentions, report_novel, lang)
-            buzz_html = report_html + deep_toon + toon_html + novel_html + deep_novel + plan_section
+            # The home page shows the combined report, so its deep-dive
+            # must aggregate the same combined set. Reusing the per-tab
+            # sections there made the home brief quote a different
+            # denominator (and a different strongest signal) than the
+            # combined overview directly above it.
+            deep_all = deep_section(
+                mentions + rss_mentions + novel_mentions, report, lang)
+            buzz_html = report_html + deep_all + toon_html + novel_html + plan_section
 
         # Main page: focused on today's post
         today_d, today_items = issues[0]
