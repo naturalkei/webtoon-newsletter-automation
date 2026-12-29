@@ -28,12 +28,31 @@ jobs:
           python-version: "3.12"
       - name: Run tests
         run: PYTHONPATH=src python3 -m unittest discover -s tests -v
+      # Freeze one collection per Seoul date: the 08:30 backup run (or a
+      # same-day push) must rebuild the site from the morning collection,
+      # not re-collect and silently change the day's counts. If the 06:30
+      # run never collected, the cache misses and the backup collects.
+      - name: Seoul date for the daily collection cache
+        id: today
+        run: echo "date=$(TZ=Asia/Seoul date +%F)" >> "$GITHUB_OUTPUT"
+      - name: Restore today's collection if it already ran
+        id: collection-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/social-rss.json
+            data/social-youtube.json
+            data/social-youtube-novel.json
+            data/image-research.json
+          key: daily-collection-${{ steps.today.outputs.date }}
       - name: Collect RSS mentions (no key needed)
+        if: steps.collection-cache.outputs.cache-hit != 'true'
         env:
           PYTHONPATH: src
         continue-on-error: true
         run: python3 -m webtoon_newsletter collect-feeds --config config/feeds.json --max 20 --out data/social-rss.json
       - name: Collect YouTube Shorts mentions (if secret is set)
+        if: steps.collection-cache.outputs.cache-hit != 'true'
         env:
           PYTHONPATH: src
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -48,11 +67,22 @@ jobs:
             echo "YOUTUBE_API_KEY secret not set; skipping collection."
           fi
       - name: Research cover images (Google CSE / Openverse / Wikimedia)
+        if: steps.collection-cache.outputs.cache-hit != 'true'
         continue-on-error: true
         env:
           GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }}
           GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
         run: python3 -m webtoon_newsletter research-images --out data/image-research.json
+      - name: Freeze today's collection for later same-day runs
+        if: steps.collection-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/social-rss.json
+            data/social-youtube.json
+            data/social-youtube-novel.json
+            data/image-research.json
+          key: daily-collection-${{ steps.today.outputs.date }}
       - name: Build site from the automation pipeline
         run: python3 site/build_site.py
       - uses: actions/configure-pages@v5
