@@ -231,7 +231,7 @@ EXT = {
         "rss_buzz": "Community buzz · RSS headlines",
         "rss_note": "Keyless RSS collection (Bing News webtoon/webnovel search + configured feeds).", "source": "Source", "novel": "Webnovel trend research", "novel_note": "Webnovel mentions collected and verified the same way (YouTube Shorts + RSS).", "plan": "Post plan for today", "plan_note": "Draft plans from today's dominant threads — proposals for a human editor, not auto-published.", "angle_label": "Angle", "audience_label": "Reader", "outline_label": "Outline", "report": "Daily report", "report_note": "Collected videos and feeds are read and summarized; every summary links to its source.", "threads": "Key threads",
         "how_read": "How to read this briefing",
-        "how_read_body": "Each title answers five questions: the hook, why it is rising, what readers are saying, who should read it, and what to watch out for. Scores blend trend momentum (70%) with reader sentiment and review volume.",
+        "how_read_body": "The cards above are a buzz ranking from today's collected, verified mentions — not an official platform chart. A work is carded only when today's mentions name it and its author, publisher, and platform are all verified. The buzz score combines mention count, source diversity, cross-channel presence, and average trust score.",
     },
     "ko": {
         "nav_today": "오늘", "nav_webtoon": "웹툰", "nav_webnovel": "웹소설", "nav_archive": "아카이브", "nav_program": "프로그램 설계",
@@ -248,7 +248,7 @@ EXT = {
         "rss_buzz": "커뮤니티 버즈 · RSS 헤드라인",
         "rss_note": "키 없이 수집하는 RSS입니다 (Bing 뉴스 웹툰·웹소설 검색 + 설정한 피드).", "source": "출처", "novel": "웹소설 트렌드 리서치", "novel_note": "웹툰과 같은 방식으로 수집·검증한 웹소설 멘션입니다 (유튜브 쇼츠 + RSS).", "plan": "오늘의 포스트 기획", "plan_note": "오늘의 주요 흐름에서 뽑은 기획안입니다. 자동 게시가 아닌 편집자 검토용 제안입니다.", "angle_label": "앵글", "audience_label": "독자", "outline_label": "구성", "report": "오늘의 리포트", "report_note": "수집한 영상과 피드를 읽고 요약한 리포트입니다. 각 요약은 출처로 연결됩니다.", "threads": "주요 흐름",
         "how_read": "이 브리핑 읽는 법",
-        "how_read_body": "작품마다 다섯 가지에 답합니다: 훅, 왜 뜨는지, 독자 반응, 추천 대상, 주의점. 점수는 트렌드 모멘텀(70%)에 독자 감성과 리뷰량을 더해 계산합니다.",
+        "how_read_body": "위 카드는 플랫폼 공식 순위가 아니라 오늘 수집·검증된 언급 기반 버즈 랭킹입니다. 오늘 언급에 실제로 등장하고 저작자·퍼블리셔·플랫폼이 모두 확인된 작품만 카드화하며, 버즈 점수는 언급 수·출처 다양성·채널 교차 여부·평균 신뢰 점수를 합쳐 계산합니다.",
     },
 }
 
@@ -460,10 +460,11 @@ def main() -> None:
                 f'<li><a href="{esc(m.get("url", ""))}">{esc(m.get("title", ""))}</a> '
                 f'({esc(m.get("image_credit") or m.get("author", ""))})</li>'
                 for m in c["mentions"][:3])
+            attribution = " · ".join(dict.fromkeys(
+                [c["creator"], c["publisher"], c["platform"]]))
             out.append(
                 f'<article class="card"><h2><span class="rank">#{i}</span> {esc(title)}</h2>'
-                f'<p class="meta">{esc(c.get("genre", ""))} · {esc(c["creator"])} · '
-                f'{esc(c["publisher"])} · {esc(c["platform"])}</p>'
+                f'<p class="meta">{esc(c.get("genre", ""))} · {esc(attribution)}</p>'
                 f'<div class="scores"><span class="score">{"버즈 점수" if ko else "Buzz score"} '
                 f'<b>{c["buzz_score"]}</b>/100</span>'
                 f'<span class="score">{"언급" if ko else "Mentions"} <b>{c["mention_count"]}</b></span>'
@@ -750,7 +751,13 @@ def main() -> None:
             buzz = buzz_ranking(all_mentions, registry)
             deep_toon = deep_section(mentions + rss_mentions, report_toon, lang)
             deep_novel = deep_section(novel_mentions, report_novel, lang)
-            buzz_html = report_html + deep_toon + toon_html + novel_html + deep_novel + plan_section
+            # Home quotes the combined collection, so its deep analysis must
+            # use the combined basis too — reusing the per-tab sections made
+            # the home percentages divide by the webtoon-tab count (13)
+            # under a 20-item report, with a second unlabeled novel section.
+            deep_all = deep_section(mentions + rss_mentions + novel_mentions,
+                                    report, lang)
+            buzz_html = report_html + deep_all + toon_html + novel_html + plan_section
 
         # Main page: focused on today's post
         today_d, today_items = issues[0]
