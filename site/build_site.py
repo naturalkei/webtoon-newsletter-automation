@@ -788,9 +788,10 @@ def main() -> None:
             f'{e["nav_webtoon"]} · {title}',
             f'<section class="hero"><p class="date">{e["todays_post"]} · {today_d.isoformat()}</p>'
             f'<h1>{e["nav_webtoon"]}</h1></section><main>'
-            f'<p class="note">{t["demo"]}</p>'
-            f'<h2>{e["top_pick"]}</h2>{card(1, top, lang, tab_prefix)}'
-            f'<h2>{e["ranking"]}</h2>{cards_for(today_items, tab_prefix)}'
+            + (buzz_cards_html(buzz, lang) if buzz else
+               f'<p class="note">{t["demo"]}</p>'
+               f'<h2>{e["top_pick"]}</h2>{card(1, top, lang, tab_prefix)}'
+               f'<h2>{e["ranking"]}</h2>{cards_for(today_items, tab_prefix)}')
             + report_toon_html + deep_toon + toon_html + plan_toon + '</main>',
             lang=lang, prefix=tab_prefix), encoding="utf-8")
         (base / "webnovel").mkdir(exist_ok=True)
