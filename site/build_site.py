@@ -738,6 +738,16 @@ def main() -> None:
             plan_section = plan_for(report)
             plan_toon = plan_for(report_toon)
             plan_novel = plan_for(report_novel)
+            registry = load_registry(ROOT / "data" / "known_works.json")
+            all_mentions = []
+            for fname in ("social-youtube.json", "social-rss.json", "social-youtube-novel.json"):
+                fpath = ROOT / "data" / fname
+                if fpath.exists():
+                    try:
+                        all_mentions += json.loads(fpath.read_text(encoding="utf-8")).get("mentions", [])
+                    except (ValueError, OSError):
+                        pass
+            buzz = buzz_ranking(all_mentions, registry)
             deep_toon = deep_section(mentions + rss_mentions, report_toon, lang)
             deep_novel = deep_section(novel_mentions, report_novel, lang)
             buzz_html = report_html + deep_toon + toon_html + novel_html + deep_novel + plan_section
