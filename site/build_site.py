@@ -25,6 +25,7 @@ from webtoon_newsletter.ingest import normalize_reviews, normalize_webtoons  # n
 from webtoon_newsletter.pipeline import load_config, seoul_today  # noqa: E402
 from webtoon_newsletter.render import render_html, render_markdown  # noqa: E402
 from webtoon_newsletter.analysis import analyze  # noqa: E402
+from webtoon_newsletter.buzz import buzz_ranking, load_registry  # noqa: E402
 from webtoon_newsletter.planning import build_post_plan, split_mentions  # noqa: E402
 from webtoon_newsletter.report import build_report  # noqa: E402
 
@@ -450,6 +451,28 @@ def main() -> None:
                 f'</div></figure>')
         return f'<div class="buzzgrid">{"".join(cards)}</div>'
 
+    def buzz_cards_html(cards, lang):
+        ko = lang == "ko"
+        out = []
+        for i, c in enumerate(cards, 1):
+            title = c["title"] if ko else c.get("title_en", c["title"])
+            evidence = "".join(
+                f'<li><a href="{esc(m.get("url", ""))}">{esc(m.get("title", ""))}</a> '
+                f'({esc(m.get("image_credit") or m.get("author", ""))})</li>'
+                for m in c["mentions"][:3])
+            out.append(
+                f'<article class="card"><h2><span class="rank">#{i}</span> {esc(title)}</h2>'
+                f'<p class="meta">{esc(c.get("genre", ""))} · {esc(c["creator"])} · '
+                f'{esc(c["publisher"])} · {esc(c["platform"])}</p>'
+                f'<div class="scores"><span class="score">{"버즈 점수" if ko else "Buzz score"} '
+                f'<b>{c["buzz_score"]}</b>/100</span>'
+                f'<span class="score">{"언급" if ko else "Mentions"} <b>{c["mention_count"]}</b></span>'
+                f'<span class="score">{"출처" if ko else "Sources"} <b>{c["source_count"]}</b></span></div>'
+                f'<p class="note">{"플랫폼 공식 순위가 아니라 오늘 수집·검증된 언급 기반 버즈 랭킹입니다." if ko else "Buzz ranking from today's collected, verified mentions — not an official platform chart."} '
+                f'<a href="{esc(c.get("source", ""))}">{"작품 정보 출처" if ko else "Work info source"}</a></p>'
+                f'<ul class="list">{evidence}</ul></article>')
+        return "".join(out)
+
     def deep_section(items, report, lang):
         if not items:
             return ""
@@ -638,6 +661,7 @@ def main() -> None:
             encoding="utf-8")
 
         # Community buzz (live YouTube mentions when collected)
+        buzz = []
         buzz_html = report_html = report_toon_html = report_novel_html = toon_html = novel_html = plan_section = plan_toon = plan_novel = deep_toon = deep_novel = ""
         mentions, rss_mentions = [], []
         social_path = ROOT / "data" / "social-youtube.json"
@@ -716,14 +740,7 @@ def main() -> None:
             plan_novel = plan_for(report_novel)
             deep_toon = deep_section(mentions + rss_mentions, report_toon, lang)
             deep_novel = deep_section(novel_mentions, report_novel, lang)
-            # The home page shows the combined report, so its deep-dive
-            # must aggregate the same combined set. Reusing the per-tab
-            # sections there made the home brief quote a different
-            # denominator (and a different strongest signal) than the
-            # combined overview directly above it.
-            deep_all = deep_section(
-                mentions + rss_mentions + novel_mentions, report, lang)
-            buzz_html = report_html + deep_all + toon_html + novel_html + plan_section
+            buzz_html = report_html + deep_toon + toon_html + novel_html + deep_novel + plan_section
 
         # Main page: focused on today's post
         today_d, today_items = issues[0]
@@ -742,11 +759,7 @@ def main() -> None:
   <p>{t["tagline"]}</p>
 </section>
 <main>
-  <p class="note">{t["demo"]}</p>
-  <h2>{e["top_pick"]}</h2>
-  {card(1, top, lang, prefix)}
-  <h2>{e["ranking"]}</h2>
-  {cards_for(today_items)}
+  {buzz_cards_html(buzz, lang) if buzz else f'<p class="note">{t["demo"]}</p><h2>{e["top_pick"]}</h2>' + card(1, top, lang, prefix) + f'<h2>{e["ranking"]}</h2>' + cards_for(today_items)}
   <article class="card"><h2>{e["how_read"]}</h2><p>{e["how_read_body"]}</p>
   <p><a href="program/index.html">{e["nav_program"]} →</a></p></article>
   {buzz_html}

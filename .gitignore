@@ -8,4 +8,3 @@ output/*.md
 !output/sample-newsletter-2026-12-24.html
 
 _site/
-data/mention-history.json
